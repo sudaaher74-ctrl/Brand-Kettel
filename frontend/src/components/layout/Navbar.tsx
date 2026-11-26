@@ -25,7 +25,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#18181B]/15 bg-[#FAF8F5]/90 backdrop-blur-md transition-all duration-300">
       <div className="mx-auto flex h-16 md:h-20 max-w-[1480px] items-center justify-between px-5 lg:px-10">
-        
+
         {/* Brand Kettle Logo */}
         <Link href="/" className="group flex items-center p-1" onClick={() => setOpen(false)}>
           <Image
@@ -57,7 +57,7 @@ export default function Navbar() {
             href="/contact"
             className="hidden border-b border-[#18181B] pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] lg:block text-[#18181B] hover:opacity-60 transition-opacity"
           >
-            Start a project
+            Contact Us
           </Link>
 
           {/* Mobile Menu Toggle Button */}
