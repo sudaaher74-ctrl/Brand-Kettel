@@ -9,10 +9,25 @@ import type { Faq } from '@/lib/faqs';
  */
 export type LandingContent = {
   intro: string[];
+  highlights?: { label: string; value: string }[];
   sections: { heading: string; body: string }[];
+  deliverables?: { title: string; detail: string }[];
+  serviceAreas?: { label: string; href: string }[];
   faqs: Faq[];
   related: { href: string; label: string }[];
 };
+
+const CORE_HUB_AREAS = [
+  { label: 'Indore Commercial Fit-Outs', href: '/locations/indore' },
+  { label: 'Indore Office Interiors', href: '/locations/office-interior-contractor-indore' },
+  { label: 'Indore Retail Fit-Outs', href: '/locations/retail-fit-out-contractor-indore' },
+  { label: 'Bhopal Commercial Interiors', href: '/locations/bhopal' },
+  { label: 'Bhopal Turnkey Contractor', href: '/locations/turnkey-interior-contractor-bhopal' },
+  { label: 'Ujjain Commercial Interiors', href: '/locations/ujjain' },
+  { label: 'Mumbai Fit-Outs', href: '/locations/mumbai' },
+  { label: 'Delhi NCR & Gurugram', href: '/locations/delhi-ncr' },
+  { label: 'Bengaluru & Hyderabad', href: '/locations/bengaluru' },
+];
 
 const RELATED_CORE = [
   { href: '/portfolio', label: 'View our portfolio' },
@@ -23,95 +38,230 @@ const RELATED_CORE = [
 export const LANDING: Record<string, LandingContent> = {
   'commercial-fit-outs': {
     intro: [
-      'Brand Kettle BuildSpaces is a commercial fit-out company in Indore delivering turnkey office and corporate interiors across India. We take a bare shell to a finished, occupied workplace under a single contract: design, civil works, MEP, lighting, joinery and furniture.',
-      'Because we run our own joinery and furniture factory, custom work is prefabricated while site works are under way. That parallel approach shortens timelines without compromising finish quality.',
+      'Brand Kettle BuildSpaces is a leading commercial fit-out company in India and turnkey commercial interior contractor in India delivering bare-shell to move-in-ready corporate offices, retail flagships, jewellery showrooms, co-working spaces, hospitality venues, and institutional interiors nationwide.',
+      'As a full-service commercial interior fit-out company backed by our own CNC joinery and commercial furniture manufacturing factory in Indore, we unite space planning, 3D visualization, civil works, MEP engineering, lighting, architectural woodwork, and on-site project management under a single fixed-milestone contract.',
+    ],
+    highlights: [
+      { label: 'Delivery Model', value: 'Single-Contract Turnkey' },
+      { label: 'In-House Production', value: '5-Axis CNC Factory, Indore' },
+      { label: 'Fast-Track Benchmark', value: '3,400 sq ft in 27 Days' },
+      { label: 'Geographic Reach', value: 'Pan-India & MP Hubs' },
     ],
     sections: [
-      { heading: 'What a turnkey office fit-out includes', body: 'Space planning and 3D visualisation, false ceilings and partitions, electrical and HVAC coordination, flooring, acoustic treatment, reception and workstation joinery, and final handover. One project manager is accountable from the first drawing to the last snag.' },
-      { heading: 'Offices, co-working and corporate campuses', body: 'We have delivered workplaces including And Work in Faridabad and Nanokirti, plus co-working and corporate spaces that balance brand expression with day-to-day usability.' },
-      { heading: 'Why single-point accountability matters', body: 'Splitting design, contracting and furniture across vendors usually creates delays and finger-pointing. Our design-build model keeps budget, schedule and quality in one team, with a clear scope and milestone-based billing.' },
-      { heading: 'Where we work', body: 'Headquartered in Indore, we execute commercial fit-outs in Mumbai, Delhi NCR, Hyderabad, Bengaluru and Bareilly, and across tier-1 and tier-2 cities.' },
+      {
+        heading: 'End-to-end capabilities of a turnkey commercial interior contractor in India',
+        body: 'Commercial real estate teams and business founders choose a turnkey commercial interior fit-out company to eliminate split-vendor risk. We manage every discipline in sequence and in parallel: pre-lease site feasibility, detailed CAD/GFC architectural drawings, demolition and civil screeding, acoustic gypsum and glass partitions, false ceilings, VRF/chilled-water HVAC ducting, high-voltage electrical distribution, fire-fighting sprinkler compliance, flooring, bespoke factory joinery, ergonomic furniture, and documented snag-free handover.',
+      },
+      {
+        heading: 'Parallel factory prefabrication that cuts fit-out schedules by 30–40%',
+        body: 'Conventional contractors wait until site civil work is finished before building carpentry on-site, creating dust, inconsistent finishes, and weeks of rent burn. Because Brand Kettle runs an in-house commercial furniture and joinery factory in Indore, all reception desks, workstation benching, wall paneling, display vitrines, and executive storage are engineered and manufactured while site MEP rough-ins proceed. Once the floor is clean, modular installation finishes in days.',
+      },
+      {
+        heading: 'Commercial fit-out cost transparency & BOQ engineering',
+        body: 'Before work begins, our commercial estimating team prepares a transparent, line-item Bill of Quantities (BOQ) specifying ply grades, laminate brands, glazing thickness, cable ratings, luminaire CRI/lux outputs, and HVAC tonnage. Standard commercial fit-outs across India typically start around ₹1,800–₹2,400 per sq ft, executive corporate Grade-A spaces range from ₹2,500–₹3,800 per sq ft, and bespoke luxury flagships or boardroom suites scale to ₹4,000+ per sq ft depending on bare-shell condition and MEP load.',
+      },
+      {
+        heading: 'Proven commercial interiors delivered across India',
+        body: 'Our portfolio spans 120+ delivered spaces including Gucci luxury retail, PNG Jewellers Goregaon (3,400 sq ft delivered in 27 days), Pret A Manger at Select City Walk Delhi, Ramada Encore Hotel (25,000 sq ft) and Havana Lounge (8,500 sq ft) in Bareilly, &Work Co-working Space (15,000 sq ft) in Faridabad, Nanokirti Pvt Corporate HQ (12,000 sq ft), Taksha Hyderabad, Malabar Gold, Giva, LIC, and GEM Jeevan Tara.',
+      },
     ],
+    deliverables: [
+      { title: 'Pre-Lease Feasibility & Space Planning', detail: 'Headcount test-fits, circulation modeling, 3D renders, material boards, and statutory landlord/mall drawing submissions.' },
+      { title: 'Bare-Shell Civil & Architectural Works', detail: 'Floor leveling, Italian/vitrified tiling, commercial carpets, acoustic drywall partitions, double-glazed aluminum framing, and suspended ceilings.' },
+      { title: 'Integrated MEP, HVAC & Life Safety', detail: 'Electrical DB panels, UPS circuits, structured CAT6/fiber cabling, VRF/AHU ducting, fresh-air ventilation, fire sprinklers, and smoke detectors.' },
+      { title: 'Factory-Built Architectural Joinery', detail: 'CNC-machined reception counters, boardroom tables, acoustic wall paneling, modular workstations, and branded display fixtures.' },
+      { title: 'Lighting, Acoustics & Automation', detail: 'Lux-calibrated LED lighting, 95+ CRI retail accents, STC 45+ conference acoustics, access control, CCTV, and AV room readiness.' },
+      { title: 'Project Management & Handover Dossier', detail: 'Dedicated site engineer, weekly milestone tracking, material batch testing, as-built drawings, and post-handover snag resolution.' },
+    ],
+    serviceAreas: CORE_HUB_AREAS,
     faqs: [
-      { q: 'What does a commercial fit-out company do?', a: 'A commercial fit-out company converts an empty or outdated commercial space into a functional, branded interior. That covers design, civil and structural changes, electrical, HVAC, lighting, joinery and furniture, through to handover.' },
-      { q: 'How long does an office fit-out take?', a: 'Timelines depend on size and complexity. Because we prefabricate joinery in our factory while site works proceed, we can run fast-track programmes. Our PNG Jewellers showroom, for instance, was delivered in 27 days.' },
-      { q: 'Do you handle both design and construction?', a: 'Yes. Brand Kettle BuildSpaces is a design-build firm, so architecture, interior design, execution and furniture manufacturing sit under one contract.' },
-      { q: 'Can you work in cities outside Indore?', a: 'Yes. We deliver in Mumbai, Delhi NCR, Hyderabad, Bengaluru, Bareilly and other cities across India.' },
+      { q: 'What does a commercial fit-out company in India handle under a turnkey contract?', a: 'A turnkey commercial fit-out company converts an empty bare-shell or warm-shell property into an operational business space under one contract — covering space planning, 3D design, civil works, electrical, HVAC, fire safety, lighting, custom joinery, furniture supply, and handover.' },
+      { q: 'How long does a turnkey commercial interior fit-out take?', a: 'A 2,000–5,000 sq ft retail store or office typically takes 25–45 days, while a 10,000–25,000 sq ft corporate headquarters takes 45–75 days. Parallel prefabrication in our Indore factory allows rapid handovers like our 27-day PNG Jewellers project.' },
+      { q: 'How much does a commercial interior fit-out cost per sq ft in India?', a: 'Turnkey commercial fit-outs typically range from ₹1,800 to ₹4,500+ per sq ft depending on whether the space is bare-shell or warm-shell, HVAC/MEP requirements, acoustic glazing, and finish grade. You can also estimate budgets using our online Fit-Out Cost Calculator.' },
+      { q: 'Why hire a single turnkey commercial interior contractor instead of separate designers and vendors?', a: 'Splitting architects, civil contractors, MEP vendors, and carpenters creates coordination delays, duplicate margins, and accountability gaps. Single-point turnkey contracting locks scope, BOQ pricing, quality standards, and handover dates under one accountable team.' },
+      { q: 'Which cities do you execute commercial fit-out projects in?', a: 'Headquartered in Indore with our in-house factory, we execute projects across Indore, Bhopal, and Ujjain in Madhya Pradesh, as well as Mumbai, Delhi NCR, Gurugram, Hyderabad, Bengaluru, Pune, and Bareilly pan-India.' },
+      { q: 'Do you coordinate landlord, IT park, and mall approvals?', a: 'Yes. We prepare full MEP/fire/elevation CAD packages, arrange CAR insurance, follow night-shift logistics protocols, and manage landlord or mall tenant-delivery sign-offs.' },
     ],
     related: [
-      { href: '/industries/corporate-offices', label: 'Corporate office interiors' },
-      { href: '/services', label: 'All services' },
+      { href: '/services/corporate-office-fit-outs', label: 'Corporate office fit-outs' },
+      { href: '/services/turnkey-interior-solutions', label: 'Turnkey interior solutions' },
+      { href: '/services/commercial-renovation-refurbishment', label: 'Commercial renovation' },
+      { href: '/resources/fit-out-cost-calculator', label: 'Fit-out cost calculator' },
+      { href: '/locations/indore', label: 'Indore commercial fit-outs' },
       ...RELATED_CORE,
     ],
   },
 
   'retail-fit-outs': {
     intro: [
-      'Retail interior design in Indore and across India, built for conversion. We design and fit out stores where layout, lighting and fixtures guide customers toward the product and reflect the brand precisely.',
-      'We have built store environments for brands such as Gucci and Giva, working to strict global brand guidelines and tight opening dates.',
+      'Brand Kettle BuildSpaces is a specialized retail fit-out contractor and retail store design and fit-out company delivering conversion-focused flagships, shopping mall stores, high-street showrooms, and multi-city brand rollouts across India.',
+      'As an experienced retail store interior contractor trusted by luxury and national brands including Gucci, Pret A Manger, PNG Jewellers, Giva, and Malabar Gold, we engineer store layouts, custom display fixtures, calibrated merchandising lighting, and mall-compliant MEP systems built to launch on strict opening dates.',
+    ],
+    highlights: [
+      { label: 'Retail Formats', value: 'Malls, High-Street & Flagships' },
+      { label: 'Brand Compliance', value: 'Global Brand Book Execution' },
+      { label: 'Fixture Fabrication', value: 'In-House Metal, Wood & Glass' },
+      { label: 'Rollout Speed', value: 'Fast-Track 21–35 Day Launch' },
     ],
     sections: [
-      { heading: 'Store design that supports sales', body: 'We plan customer flow, focal displays, fitting areas and billing zones around how shoppers actually move, then detail lighting and materials to make products look their best.' },
-      { heading: 'Brand-compliant execution', body: 'Global and national brands publish detailed fixture and finish standards. Our factory fabricates fixtures in metal, laminate, solid wood and glass to those specifications, which keeps rollouts consistent.' },
-      { heading: 'Mall, high-street and flagship formats', body: 'Whether it is a compact mall unit or a multi-level flagship, we manage approvals, site coordination and handover so the store opens on schedule.' },
-      { heading: 'Rollouts across multiple outlets', body: 'For brands opening several stores, prefabricated fixtures and a repeatable process cut per-store time and variation.' },
+      {
+        heading: 'Store design engineered for customer journey and sales per sq ft',
+        body: 'As a retail store design and fit-out company, we start with shopper psychology and merchandising geometry: decompression zones at entry, clear sightlines to hero displays, structured perimeter wall bay systems, trial/consultation zones, intuitive cash-wrap placement, and concealed back-of-house storage. Every fixture is proportioned around SKU density and product illumination.',
+      },
+      {
+        heading: 'Global brand-book adherence & in-house retail fixture fabrication',
+        body: 'International fashion, jewellery, beauty, and F&B brands enforce exacting millimeter tolerances on PVD brass trim, brushed stainless steel frames, Italian lacquered MDF, fluted wood paneling, and extra-clear glass vitrines. Fabricating every fixture in our own Indore CNC joinery facility guarantees repeatable colour, hardware, and edge-banding consistency across single flagships or 20-store national rollouts.',
+      },
+      {
+        heading: 'Mall tenant delivery approvals, hoarding & night-shift execution',
+        body: 'Fitting out inside premier malls such as Phoenix Palladium, Select City Walk, Phoenix Citadel Indore, DB City Mall Bhopal, and DLF malls requires strict compliance with landlord fit-out manuals. Our retail store interior contractor team manages shopfront CAD approvals, hoarding graphics, sprinkler tap-ins, BMS fire-alarm interfacing, electrical load sign-offs, and 11:00 PM–7:00 AM night-shift material movement so your store avoids rent penalties and opens on time.',
+      },
+      {
+        heading: 'High-CRI merchandising lighting, signage & turnkey MEP',
+        body: 'Retail products sell on colour fidelity and visual drama. We specify high-CRI track spots, recessed architectural profiles, backlit display niches, concealed shelf LEDs, façade signage integration, balanced HVAC cooling for high footfall, and clean POS/CCTV/audio cabling integrated seamlessly into ceilings and millwork.',
+      },
+    ],
+    deliverables: [
+      { title: 'Retail Space Planning & 3D Merchandising', detail: 'Traffic-flow layouts, gondola & perimeter bay elevations, façade design, and photorealistic 3D store walkthroughs.' },
+      { title: 'Mall & Landlord Statutory Submittals', detail: 'Full GFC drawings, MEP/fire schematics, CAR insurance documentation, hoarding installation, and opening inspection clearances.' },
+      { title: 'Bespoke Retail Fixtures & Millwork', detail: 'Factory-built wall bays, cash-wrap counters, nesting display tables, trial rooms, PVD metalwork, and custom glass showcases.' },
+      { title: 'Shopfront Glazing & Façade Works', detail: 'Toughened frameless glass fronts, rolling shutters, stone/ACP portals, and illuminated brand signage preparation.' },
+      { title: 'Retail Lighting & MEP Systems', detail: 'High-CRI accent spotlights, concealed display strips, cassette/ductable HVAC, power/POS cabling, and fire suppression.' },
+      { title: 'Multi-Store National Rollout Kit', detail: 'Standardized modular fixture libraries shipped from Indore to Mumbai, Delhi NCR, Indore, Bhopal, Ujjain, Bengaluru, and Hyderabad.' },
+    ],
+    serviceAreas: [
+      { label: 'Retail Fit-Out Contractor in Indore', href: '/locations/retail-fit-out-contractor-indore' },
+      { label: 'Indore Commercial Hub', href: '/locations/indore' },
+      { label: 'Bhopal Commercial Interiors', href: '/locations/bhopal' },
+      { label: 'Ujjain Commercial Interiors', href: '/locations/ujjain' },
+      { label: 'Mumbai Mall & Retail Fit-Outs', href: '/locations/mumbai' },
+      { label: 'Delhi NCR Retail Fit-Outs', href: '/locations/delhi-ncr' },
     ],
     faqs: [
-      { q: 'What does retail store interior design include?', a: 'It covers store planning, visual merchandising fixtures, lighting, ceiling and flooring, signage zones, billing and storage areas, along with the construction needed to deliver them.' },
-      { q: 'Can you follow a brand\'s design manual?', a: 'Yes. We have fabricated fixtures and displays to global brand standards for names including Gucci and Giva.' },
-      { q: 'Do you do multi-store rollouts?', a: 'Yes. Factory prefabrication lets us repeat fixtures consistently across locations and reduce on-site time per store.' },
-      { q: 'Do you offer retail interior design in Indore?', a: 'Yes. Indore is our home base, and we also deliver retail projects in Mumbai, Delhi NCR, Hyderabad and Bengaluru.' },
+      { q: 'What does a retail fit-out contractor handle from start to opening day?', a: 'A turnkey retail fit-out contractor manages store space planning, mall/landlord drawing approvals, civil flooring and ceilings, electrical/HVAC/fire-safety MEP, bespoke display fixture fabrication, shopfront glazing, lighting installation, and final pre-opening snag clearance.' },
+      { q: 'Can you execute retail store interiors according to an international brand manual?', a: 'Yes. We have delivered luxury and global-standard retail interiors for Gucci and Pret A Manger as well as leading Indian jewellery and lifestyle brands, matching specified veneers, metals, glass, and lighting fixtures.' },
+      { q: 'How quickly can you fit out a mall or high-street retail store?', a: 'By prefabricating fixtures in our Indore factory during civil and MEP rough-ins, standard 800–3,500 sq ft stores are routinely delivered in 21 to 35 days. Our 3,400 sq ft PNG Jewellers Mumbai store was handed over in 27 days.' },
+      { q: 'Do you handle multi-city retail store rollouts across India?', a: 'Yes. We prefabricate standardized fixture kits in our central Indore facility and deploy experienced installation crews nationwide across Madhya Pradesh, Maharashtra, NCR, Karnataka, and Telangana.' },
+      { q: 'Do you offer retail fit-out contracting in Indore, Bhopal, and Ujjain?', a: 'Yes. We execute retail showrooms across Phoenix Citadel, C21, Treasure Island, MG Road, and AB Road in Indore, DB City Mall and MP Nagar in Bhopal, and Freeganj/Nanakheda in Ujjain.' },
+      { q: 'How do you manage night-shift mall working rules?', a: 'Our dedicated night-shift fit-out supervisors operate within 11:00 PM to 7:00 AM freight and low-noise windows with dust barriers, certified PPE, and clean site handovers every morning.' },
     ],
     related: [
+      { href: '/locations/retail-fit-out-contractor-indore', label: 'Retail fit-out contractor in Indore' },
       { href: '/jewellery-showrooms', label: 'Jewellery showrooms' },
-      { href: '/industries/apparel-fashion-retail', label: 'Apparel and fashion retail' },
+      { href: '/services/luxury-retail-fit-outs', label: 'Luxury retail fit-outs' },
+      { href: '/services/mall-retail-fit-outs', label: 'Mall retail fit-outs' },
+      { href: '/industries/apparel-fashion-retail', label: 'Apparel & fashion retail' },
       ...RELATED_CORE,
     ],
   },
 
   'jewellery-showrooms': {
     intro: [
-      'Jewellery showroom interior designers in Indore with national delivery. Jewellery retail demands secure display, precise lighting and a sense of occasion, and we engineer all three into one coherent fit-out.',
-      'Our jewellery portfolio includes PNG Jewellers, Giva, Malabar Gold and Indriya.',
+      'Brand Kettle BuildSpaces is a premier jewellery showroom interior designer, jewellery showroom fit-out contractor, and jewellery store interior contractor delivering high-security, luminous jewellery retail destinations across India.',
+      'Trusted by leading jewellery houses including PNG Jewellers, Malabar Gold & Diamonds, Giva, and Indriya, we engineer calibrated 95+ CRI diamond and gold lighting, fortified laminated-glass display counters, private bridal consultation lounges, and vault-adjacent back-of-house planning — all prefabricated in-house for ultra-fast commercial handovers.',
+    ],
+    highlights: [
+      { label: 'Proven Flagship Speed', value: 'PNG Jewellers: 27 Days' },
+      { label: 'Optical Standard', value: '95–98+ CRI Dual-CCT Optics' },
+      { label: 'Counter Security', value: '12–19mm Laminated Glass' },
+      { label: 'Showrooms Built', value: 'PNG, Giva, Malabar, Indriya' },
     ],
     sections: [
-      { heading: 'Lighting that makes jewellery shine', body: 'High-CRI lighting renders gold, diamonds and gemstones accurately. We layer accent, display and ambient lighting so each counter draws attention without glare.' },
-      { heading: 'Security built into the design', body: 'Display counters, glazing, vault-adjacent areas and sightlines are planned together so security supports the experience rather than interrupting it.' },
-      { heading: 'Bespoke display counters', body: 'Counters, wall units and seating are made in our own factory using laminates, metals, stone and glass, finished to the brand\'s look.' },
-      { heading: 'Fast-track delivery', body: 'Fixtures are prefabricated while civil and electrical work proceeds on site. This is how we handed over the PNG Jewellers showroom in 27 days.' },
+      {
+        heading: 'Jewellery showroom interior design built around trust, sparkle, and security',
+        body: 'Designing a jewellery showroom is a specialized architectural discipline where luxury hospitality meets bank-grade physical security. As an experienced jewellery showroom interior designer, we choreograph grand entrances, dedicated gold, diamond, polki, and solitaire zones, sit-down bridal VIP rooms, clear staff sightlines, and discreet security vestibules so shoppers feel welcomed and pampered without feeling restricted.',
+      },
+      {
+        heading: 'Precision 95+ CRI gold & diamond illumination engineering',
+        body: 'Ordinary commercial LEDs flatten 22K gold tones and cast dull green/yellow tints on VVS diamonds. Our jewellery showroom fit-out contractor lighting engineers deploy dual-temperature optical schemes — warm 3000K high-CRI spots for rich gold radiance paired with crisp 4500K–5500K narrow-beam pin-spots for diamond fire and scintillation — achieving balanced 1,500–2,500 lux on display trays with anti-glare baffles for buyer comfort.',
+      },
+      {
+        heading: 'In-house fabricated security display counters & vault integration',
+        body: 'Every display counter, pull-out velvet tray drawer, wall vitrine, and back-wall niche is manufactured inside our Indore CNC joinery plant. Counters feature extra-clear low-iron laminated security glass (12mm–19mm with PVB interlayer), concealed multi-point locking hardware, steel-reinforced sub-frames, PVD champagne-brass trims, hidden panic-button/CCTV conduits, and direct alignment with strongroom/vault specifications.',
+      },
+      {
+        heading: '27-day fast-track jewellery store handover that minimizes lost sales',
+        body: 'High-street and mall jewellery spaces carry steep monthly rents and critical festive launch windows (Akshaya Tritiya, Dhanteras, wedding seasons). Because our jewellery store interior contractor team manufactures every counter, chandelier framing, and wall boiserie in parallel with site civil and MEP works, we handed over the 3,400 sq ft PNG Jewellers flagship in Goregaon, Mumbai in just 27 days from bare shell to opening.',
+      },
     ],
+    deliverables: [
+      { title: 'Zoned Showroom Master Planning', detail: 'Dedicated gold, diamond, silver, bridal VIP lounge, billing, weighing/karatmeter, and strongroom adjacency planning.' },
+      { title: 'High-CRI Optical Lighting Design', detail: '3000K gold & 5000K diamond LED fixtures, micro-profile showcase strips, glare-free ceiling geometry, and heat-managed drivers.' },
+      { title: 'Reinforced Security Display Counters', detail: 'Low-iron laminated security glass, concealed multi-point locks, steel reinforcement, PVD brass detailing, and smooth pull-out trays.' },
+      { title: 'Vault, CCTV & Access-Control MEP', detail: 'Concealed alarm loops, HD overhead counter cameras, biometric staff doors, UPS power redundancy, and fire-safety integration.' },
+      { title: 'Luxury Architectural Finishes', detail: 'Book-matched Italian marble/porcelain floors, fluted wood and velvet wall paneling, bespoke chandeliers, and plush consultation seating.' },
+      { title: 'Pan-India Fast-Track Installation', detail: 'Pre-assembled factory mockups tested in Indore before rapid night/day installation in Mumbai, Indore, Bhopal, Ujjain, and nationwide.' },
+    ],
+    serviceAreas: CORE_HUB_AREAS,
     faqs: [
-      { q: 'What makes jewellery showroom design different?', a: 'Jewellery stores need accurate colour rendering, secure display solutions and a premium atmosphere. Lighting, counter design and security layout are planned together.' },
-      { q: 'How quickly can a jewellery showroom be fitted out?', a: 'With parallel prefabrication and site works, we completed the PNG Jewellers showroom in 27 days. Timelines vary with size and scope.' },
-      { q: 'Do you manufacture the display counters yourselves?', a: 'Yes. Display counters and millwork are fabricated in our in-house factory.' },
-      { q: 'Which jewellery brands have you worked with?', a: 'Our jewellery work includes PNG Jewellers, Giva, Malabar Gold and Indriya.' },
+      { q: 'Why hire a specialized jewellery showroom interior designer instead of a general interior firm?', a: 'Jewellery retail requires calibrated 95+ CRI gold/diamond lighting, reinforced laminated-glass security counters, concealed CCTV/alarm conduits, heat-dissipating vitrines, and strongroom planning — specialized details general residential or office firms rarely engineer properly.' },
+      { q: 'How fast can a jewellery showroom fit-out contractor complete a store?', a: 'Depending on store footprint (1,000–6,000 sq ft), parallel factory prefabrication allows handovers in 25 to 45 days. Brand Kettle delivered the 3,400 sq ft PNG Jewellers Mumbai showroom in 27 days.' },
+      { q: 'Do you manufacture jewellery display counters in-house?', a: 'Yes. All showcase counters, perimeter wall vitrines, bridal lounge tables, and billing desks are built in our own Indore CNC joinery facility using low-iron laminated glass, PVD metals, fine veneers, and concealed locks.' },
+      { q: 'What lighting colour temperature works best for gold vs diamond displays?', a: 'We combine 3000K high-CRI (95+) luminaires for warm 22K gold brilliance with 4500K–5500K narrow-beam spotlights for sharp diamond sparkle and dispersion, carefully controlled to avoid eye glare and display heat buildup.' },
+      { q: 'Which jewellery brands have trusted Brand Kettle as their jewellery store interior contractor?', a: 'We have executed showrooms and display environments for PNG Jewellers, Malabar Gold & Diamonds, Giva, and Indriya across multiple formats.' },
+      { q: 'Can you renovate an existing jewellery showroom before festive season?', a: 'Yes. We fabricate new display counters and paneling off-site first, then execute rapid phased refurbishment to minimize showroom closure days.' },
     ],
     related: [
+      { href: '/industries/jewellery-retail-flagships', label: 'Jewellery flagship case insights' },
       { href: '/retail-fit-outs', label: 'Retail fit-outs' },
-      { href: '/custom-furniture', label: 'Custom furniture and joinery' },
+      { href: '/custom-furniture', label: 'Custom commercial joinery' },
+      { href: '/portfolio/png', label: 'PNG Jewellers 27-day case study' },
+      { href: '/portfolio/malabar-gold', label: 'Malabar Gold case study' },
       ...RELATED_CORE,
     ],
   },
 
   'custom-furniture': {
     intro: [
-      'Custom furniture manufacturer in Indore producing bespoke and modular pieces for commercial and residential projects. Our factory sits next to our design team, so furniture is drawn, built and installed as part of the same programme.',
+      'Brand Kettle BuildSpaces is a premier commercial furniture manufacturer in India, custom commercial furniture manufacturer, and commercial joinery manufacturer operating a direct CNC woodworking, metal fabrication, and modular furniture facility in Indore.',
+      'Unlike trading brokers who outsource to unorganized workshops, our factory sits directly alongside our architectural design and engineering teams — enabling millimeter-accurate (±0.5 mm) production of corporate workstations, executive boardroom tables, luxury retail displays, hotel FF&E, reception desks, and architectural wall paneling dispatched and installed across India.',
+    ],
+    highlights: [
+      { label: 'Manufacturing Base', value: 'Direct CNC Factory, Indore' },
+      { label: 'Joinery Tolerance', value: '±0.5 mm Automated Precision' },
+      { label: 'Cost Advantage', value: 'Factory-Direct B2B Pricing' },
+      { label: 'Fulfillment', value: 'Pan-India Dispatch & Install' },
     ],
     sections: [
-      { heading: 'Made to the space, not off the shelf', body: 'Reception desks, workstations, display units, wardrobes, wall panelling and seating are made to the exact dimensions and finish of your interior.' },
-      { heading: 'Materials and finishes', body: 'We work with solid wood, engineered boards, high-pressure laminates, metals, glass and acoustic panels, chosen for durability and appearance.' },
-      { heading: 'Modular systems for scale', body: 'Modular designs allow repeat production for multi-outlet brands and easy reconfiguration for growing offices.' },
-      { heading: 'Factory to site, one team', body: 'Because manufacturing and installation sit with the same company, tolerances are checked early and site fixes are rare.' },
+      {
+        heading: 'Direct commercial furniture manufacturer in India with 5-axis CNC precision',
+        body: 'Commercial environments face relentless daily wear. As a dedicated custom commercial furniture manufacturer, we use calibrated German-grade CNC cutting, automated PUR/zero-joint edge-banding, vacuum membrane pressing, and dust-free PU/Italian lacquer spray booths. Every joint, mitre, cable grommet, and concealed hinge is pre-fitted and QC-checked on the factory floor before leaving Indore.',
+      },
+      {
+        heading: 'Architectural commercial joinery built to exact site drawings',
+        body: 'As a specialized commercial joinery manufacturer, we translate complex architectural CAD drawings into repeatable built-in millwork: sculptural reception desks, fluted timber and veneer wall paneling, acoustic slat ceilings, curved hospitality bar counters, concealed jib doors, wardrobe/pantry cabinetry, and integrated AV credenzas tailored to millimeter site dimensions.',
+      },
+      {
+        heading: 'Commercial-grade substrates, metals, glass & hardware',
+        body: 'We specify materials engineered for 10+ year commercial lifecycles: IS:710 BWP marine-grade plywood, moisture-resistant E1/E0 low-VOC HDHMR and particle boards, 1mm high-pressure laminates, natural wood veneers, Corian/quartz solid surfaces, PVD-coated stainless steel and brass frames, toughened/laminated glass, acoustic PET felt, and BIFMA/Hettich/Hafele-grade commercial hardware.',
+      },
+      {
+        heading: 'Bulk corporate rollouts, hospitality FF&E & nationwide installation',
+        body: 'Whether you need 300 power-integrated modular workstations for an IT park in Indore, Bhopal, or Bengaluru, 60 hotel guest-room furniture suites, or standardized retail fixture kits for 15 stores nationwide, our factory scales production cleanly, packs every unit in protective transit crating, and dispatches our own installation technicians for zero-defect site fitting.',
+      },
     ],
+    deliverables: [
+      { title: 'Corporate Office Furniture Systems', detail: 'Linear & cluster workstation benching with raceways, executive desks, conference/boardroom tables, storage pedestals, and acoustic phone pods.' },
+      { title: 'Bespoke Reception & Architectural Millwork', detail: 'Stone/veneer reception counters, fluted wall boiserie, acoustic timber baffles, pantry cabinets, and executive cabin paneling.' },
+      { title: 'Retail & Jewellery Display Fixtures', detail: 'Illuminated display counters, perimeter shelving systems, nesting tables, cash wraps, and brand-book compliant metal/glass vitrines.' },
+      { title: 'Hospitality & Lounge FF&E', detail: 'Hotel headboards, wardrobes, study desks, luggage racks, restaurant banquettes, bar counters, and weather-resistant rooftop joinery.' },
+      { title: 'Prototyping & Mockup Approvals', detail: 'Full-scale 1:1 physical mockups inspected at our Indore factory before bulk manufacturing sign-off.' },
+      { title: 'Pan-India Logistics & On-Site Installation', detail: 'Protective multi-layer packaging, insured highway freight across India, and dedicated Brand Kettle site assembly teams.' },
+    ],
+    serviceAreas: CORE_HUB_AREAS,
     faqs: [
-      { q: 'Do you make custom furniture for homes as well as businesses?', a: 'Yes. We produce bespoke furniture for residential interiors, offices, retail stores, showrooms and institutions.' },
-      { q: 'Can furniture be ordered without a full interior project?', a: 'Yes, subject to scope. Contact us with drawings or requirements and we will advise on feasibility and timelines.' },
-      { q: 'What materials do you use?', a: 'Solid wood, engineered boards, laminates, metal, glass and acoustic materials, depending on the brief and budget.' },
-      { q: 'Do you install what you manufacture?', a: 'Yes. Our teams handle delivery and installation on site.' },
+      { q: 'Can I order commercial furniture directly without a full interior fit-out contract?', a: 'Yes. As a direct commercial furniture manufacturer in India, we supply standalone B2B furniture and architectural joinery packages for offices, retail chains, hotels, schools, and architects based on your BOQ or drawings.' },
+      { q: 'What is the difference between a custom commercial furniture manufacturer and standard retail furniture?', a: 'Commercial furniture is engineered for heavy daily multi-user wear with commercial-grade substrates, thicker edge-banding, concealed wire management, BIFMA-grade hardware, and exact custom sizing to fit your floor plan and brand palette.' },
+      { q: 'Can architects and enterprise clients inspect our Indore joinery factory?', a: 'Yes. We welcome clients, procurement teams, and consulting architects to visit our Vijay Nagar studio and Indore manufacturing facility to review finishes, machinery, and 1:1 prototypes.' },
+      { q: 'What materials do you use for commercial joinery manufacturing?', a: 'We work with BWP plywood, high-density HDHMR, E1/E0 engineered boards, natural veneers, HPL laminates, solid wood, Corian/stone, PVD stainless steel/brass, powder-coated steel, glass, and PET acoustic panels.' },
+      { q: 'Do you ship and install custom commercial furniture outside Indore?', a: 'Yes. We routinely manufacture in Indore and deliver/install across Bhopal, Ujjain, Mumbai, Delhi NCR, Gurugram, Hyderabad, Bengaluru, Pune, and Bareilly.' },
+      { q: 'What lead time is required for custom commercial furniture production?', a: 'Standard office workstation or retail fixture orders are typically fabricated in 2 to 4 weeks depending on batch size and finish complexity.' },
     ],
     related: [
-      { href: '/residential-interiors', label: 'Residential interiors' },
-      { href: '/library-institutional-furniture', label: 'Institutional furniture' },
+      { href: '/library-institutional-furniture', label: 'Institutional & library furniture' },
+      { href: '/commercial-fit-outs', label: 'Commercial fit-outs' },
+      { href: '/services/corporate-office-fit-outs', label: 'Corporate office fit-outs' },
+      { href: '/locations/indore', label: 'Indore factory & HQ' },
       ...RELATED_CORE,
     ],
   },
@@ -140,23 +290,56 @@ export const LANDING: Record<string, LandingContent> = {
 
   'library-institutional-furniture': {
     intro: [
-      'Educational and institutional furniture manufacturer supplying schools, colleges, libraries and public institutions. Our furniture is designed for daily heavy use, student comfort and straightforward maintenance.',
+      'Brand Kettle BuildSpaces is a trusted institutional furniture manufacturer, library furniture manufacturer, and custom library furniture company serving universities, schools, public libraries, research institutes, and government organizations across India.',
+      'Engineered and fabricated in our direct CNC joinery and steel-working facility in Indore, our institutional and library furniture systems combine high-load structural engineering, ergonomic student comfort, acoustic reading quietness, and multi-decade durability for continuous high-traffic campus use.',
+    ],
+    highlights: [
+      { label: 'Core Specialism', value: 'Libraries, Campuses & Govt' },
+      { label: 'Structural Grade', value: 'Heavy-Gauge Steel + HPL/Wood' },
+      { label: 'Custom Engineering', value: 'Built to Tender & Campus Specs' },
+      { label: 'Delivery Capacity', value: 'Bulk Turnkey Supply & Install' },
     ],
     sections: [
-      { heading: 'Built to last', body: 'Reinforced joints, durable laminates and tested hardware help furniture stand up to years of constant use.' },
-      { heading: 'Library shelving and reading spaces', body: 'We build shelving, study carrels, reading tables and issue desks, planned for clear sightlines and easy access.' },
-      { heading: 'Classrooms and labs', body: 'Desks, benches, storage and teacher stations are sized for different age groups and teaching styles.' },
-      { heading: 'Supply and installation at scale', body: 'Factory production and organised delivery allow us to furnish multiple rooms or campuses on a defined schedule.' },
+      {
+        heading: 'Custom library furniture company for academic, public & corporate libraries',
+        body: 'Modern libraries serve both deep quiet study and digital group collaboration. As a specialized library furniture manufacturer, we design and build single-sided and double-sided bookstacks rated for heavy hardbound loads, adjustable shelf bays with book-end tracks, individual acoustic study carrels with built-in task lighting and power/USB outlets, communal reading tables, periodical display racks, OPAC kiosk counters, and welcoming library circulation/issue desks.',
+      },
+      {
+        heading: 'Institutional furniture manufacturer built for decades of heavy campus traffic',
+        body: 'School, college, and public administration spaces endure constant daily wear that standard retail furniture cannot survive. We engineer classroom dual-desks, tiered lecture-hall seating, science and computer lab benches with chemical-resistant tops, auditorium seating, hostel storage wardrobes, faculty office suites, and public waiting counters using CRCA powder-coated steel frames, scratch-resistant HPL surfaces, rounded 2mm PVC safety edge-banding, and tamper-resistant fasteners.',
+      },
+      {
+        heading: 'Ergonomics, acoustics, safety & low-VOC campus compliance',
+        body: 'Every table height, seat angle, aisle clearance, and reading sightline is tailored to student age groups and accessibility norms. We use non-toxic low-VOC finishes, E1-grade engineered boards, anti-tip anchoring on tall library bookstacks, and integrated acoustic dividers that keep reading halls serene even at peak exam occupancy.',
+      },
+      {
+        heading: 'Transparent tender documentation, bulk manufacturing & vacation-window handovers',
+        body: 'For institutional procurement committees, universities, and government departments (such as our work for LIC and GEM Jeevan Tara), we provide clear technical specifications, material samples, 1:1 mockups, structured milestone schedules, and fast bulk installation timed around academic vacations so campus operations never face disruption.',
+      },
     ],
+    deliverables: [
+      { title: 'Library Bookstacks & Shelving Systems', detail: 'Single/double-sided heavy-load steel & laminated wood racks, adjustable shelves, end-panel signage, and seismic/floor anchoring.' },
+      { title: 'Study Carrels & Reading Tables', detail: 'Individual acoustic reading carrels, 4–8 seater library tables with concealed power/data raceways, and ergonomic library chairs.' },
+      { title: 'Circulation, Issue & Reference Desks', detail: 'Custom curved or modular library reception counters with book-drop slots, staff storage, and RFID/barcode counter integration.' },
+      { title: 'Classroom, Lecture & Lab Furniture', detail: 'Ergonomic student desks, tiered lecture-hall benching, teacher podiums, computer lab tables, and storage lockers.' },
+      { title: 'Administrative & Institutional Offices', detail: 'Durable faculty workstations, conference rooms, archival file cabinets, and public citizen-service counters.' },
+      { title: 'Complete Campus Interior Fit-Outs', detail: 'Acoustic wall panels, library ceilings, anti-glare reading illumination, flooring, and full turnkey installation.' },
+    ],
+    serviceAreas: CORE_HUB_AREAS,
     faqs: [
-      { q: 'What institutional furniture do you manufacture?', a: 'Library shelving, reading tables, classroom desks and benches, lab furniture, storage and administrative furniture.' },
-      { q: 'Can furniture be customised to our campus?', a: 'Yes. Dimensions, finishes and colours can be tailored to the space and your branding.' },
-      { q: 'Do you handle bulk orders?', a: 'Yes. Our factory is set up for repeat and bulk production with phased delivery.' },
-      { q: 'Do you install the furniture?', a: 'Yes. We deliver and install on site.' },
+      { q: 'What products do you make as a library furniture manufacturer?', a: 'We manufacture single and double-sided library bookstacks, periodical racks, acoustic individual study carrels, reading tables with power/USB modules, circulation/issue desks, lounge seating, and digital media counters.' },
+      { q: 'Can a custom library furniture company match our campus architecture and dimensions?', a: 'Yes. Because we fabricate in-house on CNC machinery, every shelf bay width, carrel divider height, wood veneer/laminate shade, and institutional colour palette can be customized to your exact layout.' },
+      { q: 'What makes your institutional furniture durable enough for universities and government buildings?', a: 'We use heavy-gauge powder-coated CRCA steel frames, IS-grade BWP/HDHMR cores, scratch-resistant high-pressure laminates, thick 2mm impact-resistant PVC edge-banding, and commercial-grade hardware designed for 10–15+ years of daily traffic.' },
+      { q: 'Do you handle bulk institutional orders and phased campus delivery?', a: 'Yes. Our Indore factory supports bulk repeat production and phased floor-by-floor or summer-vacation delivery and installation across Madhya Pradesh and pan-India.' },
+      { q: 'Do you supply and install institutional furniture for projects in Indore, Bhopal, Ujjain, and nationwide?', a: 'Yes. We supply schools, colleges, universities, public libraries, and government offices across Indore, Bhopal, Ujjain, and all major Indian states.' },
+      { q: 'Can you provide BOQ documentation and physical mockups for institutional tenders?', a: 'Yes. We prepare itemized technical specifications, material test sheets, and 1:1 physical furniture samples for committee approval prior to mass production.' },
     ],
     related: [
-      { href: '/industries/government-institutions', label: 'Government and institutional interiors' },
-      { href: '/custom-furniture', label: 'Custom furniture' },
+      { href: '/industries/educational-institutions', label: 'Educational campus fit-outs' },
+      { href: '/industries/government-institutions', label: 'Government & institutional interiors' },
+      { href: '/custom-furniture', label: 'Custom commercial furniture' },
+      { href: '/portfolio/gem-jeevan-tara', label: 'GEM Jeevan Tara case study' },
+      { href: '/portfolio/lic', label: 'LIC institutional case study' },
       ...RELATED_CORE,
     ],
   },

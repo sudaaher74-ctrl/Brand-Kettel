@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { serviceJsonLd, jsonLdScript } from '@/lib/structuredData';
+import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/structuredData';
 import PageHero from '@/components/ui/PageHero';
 import SectionHeading from '@/components/ui/SectionHeading';
 import ProjectGrid from '@/components/ui/ProjectGrid';
@@ -11,12 +11,18 @@ import { LANDING } from '@/lib/landingContent';
 
 export const metadata: Metadata = pageMetadata({
   path: '/library-institutional-furniture',
-  title: 'Library Furniture Manufacturer | Educational & Institutional Furniture',
-  description: 'Brand Kettle BuildSpaces is a leading Library Furniture Manufacturer. We provide high-quality Educational Furniture, School & College Furniture, and Institutional Furniture.',
-  socialTitle: 'Library, School & Institutional Furniture Built for Longevity',
-  socialDescription: 'Reading tables, stack shelving, workstations and seating for libraries, campuses and government offices, supplied and installed.',
+  title: 'Institutional & Library Furniture Manufacturer | Custom Library Furniture Company',
+  description: 'Brand Kettle BuildSpaces is a leading institutional furniture manufacturer, library furniture manufacturer, and custom library furniture company supplying heavy-duty library bookstacks, study carrels, reading tables, and campus furniture pan-India.',
+  keywords: [
+    'Institutional furniture manufacturer',
+    'Library furniture manufacturer',
+    'Custom library furniture company',
+    'University & school furniture manufacturer India',
+  ],
+  socialTitle: 'Institutional & Library Furniture Manufacturer — Brand Kettle',
+  socialDescription: 'Heavy-duty library shelving, acoustic study carrels, reading tables, and institutional campus furniture manufactured in-house and installed nationwide.',
   image: '/imgs/commercial/lic1.jpg',
-  imageAlt: 'Institutional office furniture and workstations installed by Brand Kettle BuildSpaces',
+  imageAlt: 'Institutional and library furniture manufactured and installed by Brand Kettle BuildSpaces',
 });
 
 export const revalidate = 60;
@@ -39,19 +45,26 @@ export default async function LibraryInstitutionalFurniturePage() {
   const instProjects = await getInstitutionalProjects();
 
   const serviceSchema = serviceJsonLd({
-    name: 'Library & Institutional Furniture',
-    serviceType: 'Institutional Furniture Manufacturing',
-    description: 'Library, educational and institutional furniture — reading tables, stack shelving, workstations and seating — manufactured, supplied and installed for campuses and government offices.',
+    name: 'Institutional & Library Furniture Manufacturer',
+    serviceType: 'Institutional and Custom Library Furniture Manufacturing',
+    description: 'Institutional furniture manufacturer and custom library furniture company producing heavy-duty library bookstacks, study carrels, reading tables, circulation desks, and campus seating across India.',
     path: '/library-institutional-furniture',
   });
+
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: 'Institutional & Library Furniture', path: '/library-institutional-furniture' },
+  ]);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(serviceSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
       <PageHero
-        eyebrow="Institutional Furniture"
-        title="Durable educational & institutional solutions"
-        subtitle="Expertly crafted Library Furniture, School & College Furniture built for longevity."
+        eyebrow="Institutional & Library Furniture Manufacturer"
+        title="Custom library & institutional furniture company"
+        subtitle="Heavy-duty library bookstacks, acoustic study carrels, reading tables, classroom desks, and public institutional furniture engineered for multi-decade campus use."
         image="/imgs/commercial/gem-jeevan-tara-1.jpg"
       />
 

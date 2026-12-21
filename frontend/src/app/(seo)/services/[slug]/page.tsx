@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import { SERVICES_DATA, getServiceDetail } from '@/lib/servicesData';
 import {
+  AREAS_SERVED,
   ORGANIZATION_ID,
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -29,7 +30,8 @@ export async function generateMetadata({
     path: `/services/${service.slug}`,
     title: service.title,
     description: service.description,
-    socialTitle: `${service.name} — Brand Kettle BuildSpaces`,
+    keywords: service.keywords,
+    socialTitle: `${service.title} — Brand Kettle BuildSpaces`,
     socialDescription: service.description,
     image: service.heroImage,
     imageAlt: `${service.title} by Brand Kettle BuildSpaces`,
@@ -51,11 +53,12 @@ export default async function ServiceDetailPage({
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${absoluteUrl(canonicalPath)}#service`,
-    name: service.name,
+    name: service.h1 ?? service.name,
     serviceType: service.name,
     description: service.description,
     url: absoluteUrl(canonicalPath),
     provider: { '@id': ORGANIZATION_ID },
+    areaServed: AREAS_SERVED.map((city) => ({ '@type': 'City', name: city })),
   };
 
   const breadcrumbs = breadcrumbJsonLd([
@@ -76,30 +79,52 @@ export default async function ServiceDetailPage({
 
       <div className="max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Header Section */}
-        <div className="max-w-4xl mx-auto text-center mb-16 md:mb-20">
+        <div className="max-w-4xl mx-auto text-center mb-14 md:mb-16">
           <div className="flex items-center justify-center gap-2 font-mono text-[10px] md:text-xs uppercase tracking-[0.24em] font-semibold text-[#A07A4F] mb-4">
-            <span>Specialized Commercial Discipline</span>
+            <span>{service.eyebrow ?? 'Specialized Commercial Discipline'}</span>
             <span className="text-[#18181B]/30">·</span>
             <span>Turnkey Delivery</span>
           </div>
           <h1 className="font-display font-light text-4xl sm:text-5xl md:text-6xl text-[#18181B] uppercase tracking-tight mb-6">
-            {service.name}
+            {service.h1 ?? service.name}
           </h1>
-          <p className="text-base sm:text-lg text-[#71717A] font-light leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-[#71717A] font-light leading-relaxed max-w-3xl mx-auto">
             {service.description}
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-4 bg-[#18181B] text-[#FAF8F5] hover:bg-[#A07A4F] hover:text-white font-mono text-[11px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 shadow-sm"
             >
               Discuss Your {service.name} Project →
             </Link>
+            <Link
+              href="/resources/fit-out-cost-calculator"
+              className="inline-flex items-center gap-2 px-7 py-4 border border-[#18181B]/25 text-[#18181B] hover:border-[#A07A4F] hover:text-[#A07A4F] font-mono text-[11px] uppercase tracking-[0.18em] font-semibold transition-all duration-300"
+            >
+              Estimate Budget
+            </Link>
           </div>
         </div>
 
+        {/* Key Metrics Strip */}
+        {service.keyMetrics && service.keyMetrics.length > 0 && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+            {service.keyMetrics.map((m) => (
+              <div key={m.label} className="bg-white border border-[#18181B]/15 p-5 sm:p-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A07A4F] font-semibold">
+                  {m.label}
+                </p>
+                <p className="mt-2 font-display text-lg sm:text-xl font-medium text-[#18181B]">
+                  {m.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Hero Visual Media */}
-        <div className="relative aspect-[21/9] w-full bg-[#18181B] border border-[#18181B]/15 overflow-hidden mb-20 shadow-md">
+        <div className="relative aspect-[21/9] w-full bg-[#18181B] border border-[#18181B]/15 overflow-hidden mb-16 shadow-md">
           <Image
             src={service.heroImage}
             alt={service.title}
@@ -109,6 +134,44 @@ export default async function ServiceDetailPage({
             className="object-cover"
           />
         </div>
+
+        {/* Deep Overview & Technical Buyer Guide */}
+        {(service.overview || service.detailedGuide) && (
+          <section className="mb-20 bg-white border border-[#18181B]/15 p-8 sm:p-12">
+            <div className="max-w-4xl">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A07A4F] font-semibold block mb-2">
+                In-Depth Engineering Overview
+              </span>
+              {service.overview &&
+                service.overview.map((para, idx) => (
+                  <p
+                    key={idx}
+                    className="text-base sm:text-lg text-[#52525B] font-light leading-relaxed mb-5 last:mb-0"
+                  >
+                    {para}
+                  </p>
+                ))}
+            </div>
+
+            {service.detailedGuide && service.detailedGuide.length > 0 && (
+              <div className="mt-10 pt-10 border-t border-[#18181B]/15 grid md:grid-cols-3 gap-8">
+                {service.detailedGuide.map((section, idx) => (
+                  <div key={section.heading} className="space-y-3">
+                    <span className="font-mono text-xs text-[#A07A4F] font-semibold">
+                      0{idx + 1} /
+                    </span>
+                    <h2 className="font-display font-medium text-xl text-[#18181B] leading-snug">
+                      {section.heading}
+                    </h2>
+                    <p className="text-sm text-[#52525B] font-light leading-7">
+                      {section.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
         {/* 2-Column: Scope of Work & Business Benefits */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-20">
@@ -225,15 +288,35 @@ export default async function ServiceDetailPage({
           <h2 className="font-display font-light text-3xl text-[#18181B] uppercase mb-8">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-6">
+          <div className="divide-y divide-[#18181B]/10 border-t border-[#18181B]/10">
             {service.faqs.map((f, i) => (
-              <div key={i} className="border-b border-[#18181B]/10 pb-6 last:border-0 last:pb-0">
-                <h3 className="font-display font-medium text-lg text-[#18181B] mb-2">{f.q}</h3>
-                <p className="text-sm text-[#71717A] font-light leading-relaxed">{f.a}</p>
+              <div key={i} className="py-6 grid lg:grid-cols-12 gap-4">
+                <h3 className="font-display font-medium text-lg text-[#18181B] lg:col-span-5">{f.q}</h3>
+                <p className="text-sm text-[#52525B] font-light leading-relaxed lg:col-span-7">{f.a}</p>
               </div>
             ))}
           </div>
         </section>
+
+        {/* Contextual Related Links */}
+        {service.relatedLinks && service.relatedLinks.length > 0 && (
+          <section className="mb-12 pt-8 border-t border-[#18181B]/15">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#71717A] mb-4">
+              Related Guides &amp; Regional Execution Hubs:
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {service.relatedLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="px-4 py-2 bg-[#EFE9DF] border border-[#18181B]/15 hover:border-[#A07A4F] text-xs font-mono uppercase tracking-wider text-[#18181B] hover:text-[#A07A4F] transition-all"
+                >
+                  {item.label} →
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Other Specialized Services Navigation */}
         <section className="pt-8 border-t border-[#18181B]/15">

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { serviceJsonLd, jsonLdScript } from '@/lib/structuredData';
+import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/structuredData';
 import PageHero from '@/components/ui/PageHero';
 import SectionHeading from '@/components/ui/SectionHeading';
 import ProjectGrid from '@/components/ui/ProjectGrid';
@@ -11,12 +11,18 @@ import { LANDING } from '@/lib/landingContent';
 
 export const metadata: Metadata = pageMetadata({
   path: '/commercial-fit-outs',
-  title: 'Commercial Fit-Out Company in Indore | Office & Corporate Interiors',
-  description: 'Leading Commercial Fit-Out Company in Indore providing turnkey Commercial Interior Contractors, Office Fit-Out Company services, and Corporate Interior Solutions for dynamic workspaces.',
-  socialTitle: 'Turnkey Commercial & Office Fit-Outs',
-  socialDescription: 'Bare-shell to handover for corporate offices and co-working hubs — civil, MEP, joinery and furniture under one contract.',
+  title: 'Commercial Fit-Out Company in India | Turnkey Commercial Interior Contractor',
+  description: 'Brand Kettle BuildSpaces is a leading commercial fit-out company in India and turnkey commercial interior contractor in India. Full-service commercial interior fit-out company for corporate offices, retail stores, and showrooms pan-India.',
+  keywords: [
+    'Commercial fit-out company in India',
+    'Turnkey commercial interior contractor in India',
+    'Commercial interior fit-out company',
+    'Turnkey commercial interiors India',
+  ],
+  socialTitle: 'Commercial Fit-Out Company in India — Brand Kettle BuildSpaces',
+  socialDescription: 'Turnkey commercial interior contracting across India: bare-shell civil works, MEP, lighting, in-house CNC joinery, and furniture under one contract.',
   image: '/imgs/commercial/brandkettle1.jpg',
-  imageAlt: 'Completed corporate office reception fit-out by Brand Kettle BuildSpaces',
+  imageAlt: 'Commercial fit-out and corporate office reception delivered by Brand Kettle BuildSpaces',
 });
 
 export const revalidate = 60;
@@ -62,19 +68,26 @@ export default async function CommercialProjectsPage() {
   });
 
   const serviceSchema = serviceJsonLd({
-    name: 'Commercial & Office Fit-Outs',
-    serviceType: 'Commercial Fit-Outs',
-    description: 'Turnkey commercial interior contracting and office fit-outs: civil and structural works, MEP, architectural lighting, factory joinery and furniture, delivered bare-shell to handover under one contract.',
+    name: 'Commercial Fit-Out Company in India',
+    serviceType: 'Turnkey Commercial Interior Fit-Out & Contracting',
+    description: 'Turnkey commercial interior contractor in India delivering bare-shell to handover office fit-outs, retail spaces, MEP engineering, architectural lighting, and factory joinery under one contract.',
     path: '/commercial-fit-outs',
   });
+
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: 'Commercial Fit-Outs', path: '/commercial-fit-outs' },
+  ]);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(serviceSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
       <PageHero
-        eyebrow="Commercial projects"
-        title="Spaces engineered for performance and brand impact"
-        subtitle="Our core expertise — office interiors, retail environments, showrooms and turnkey commercial campuses."
+        eyebrow="Commercial Fit-Out Company in India"
+        title="Turnkey commercial interior contractor in India"
+        subtitle="A full-service commercial interior fit-out company delivering corporate offices, retail flagships, showrooms, and campuses from bare shell to handover."
         image="/imgs/commercial/havana-lounge-bareilly-1.jpg"
       />
 

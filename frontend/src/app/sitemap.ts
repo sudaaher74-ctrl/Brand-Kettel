@@ -13,6 +13,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Entry['c
   { path: '', priority: 1.0, changeFrequency: 'weekly' },
   { path: '/contact', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/locations', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/portfolio', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/commercial-fit-outs', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/retail-fit-outs', priority: 0.9, changeFrequency: 'monthly' },

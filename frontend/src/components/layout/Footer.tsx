@@ -49,12 +49,16 @@ export default function Footer() {
               01 / Expertises
             </p>
             <ul className="space-y-3 font-light text-[#71717A]">
-              <li><Link href="/commercial-fit-outs" className="hover:text-[#18181B] transition-colors">Commercial Fit-Outs</Link></li>
+              <li><Link href="/commercial-fit-outs" className="hover:text-[#18181B] transition-colors">Commercial Fit-Outs India</Link></li>
+              <li><Link href="/services/corporate-office-fit-outs" className="hover:text-[#18181B] transition-colors">Corporate Office Fit-Outs</Link></li>
+              <li><Link href="/services/office-interior-design" className="hover:text-[#18181B] transition-colors">Office Interior Design &amp; Planning</Link></li>
+              <li><Link href="/services/turnkey-interior-solutions" className="hover:text-[#18181B] transition-colors">Turnkey Interior Solutions</Link></li>
               <li><Link href="/retail-fit-outs" className="hover:text-[#18181B] transition-colors">Retail Fit-Outs</Link></li>
               <li><Link href="/jewellery-showrooms" className="hover:text-[#18181B] transition-colors">Jewellery Showrooms</Link></li>
-              <li><Link href="/custom-furniture" className="hover:text-[#18181B] transition-colors">Custom Joinery &amp; Furniture</Link></li>
+              <li><Link href="/custom-furniture" className="hover:text-[#18181B] transition-colors">Commercial Furniture &amp; Joinery</Link></li>
+              <li><Link href="/library-institutional-furniture" className="hover:text-[#18181B] transition-colors">Institutional &amp; Library Furniture</Link></li>
+              <li><Link href="/services/commercial-renovation-refurbishment" className="hover:text-[#18181B] transition-colors">Commercial Renovation</Link></li>
               <li><Link href="/residential-interiors" className="hover:text-[#18181B] transition-colors">Residential Interiors</Link></li>
-              <li><Link href="/library-institutional-furniture" className="hover:text-[#18181B] transition-colors">Institutional Millwork</Link></li>
             </ul>
           </div>
 
@@ -95,18 +99,29 @@ export default function Footer() {
               04 / Execution Hubs
             </p>
             <div className="space-y-2 text-[#71717A] font-light leading-relaxed">
-              <p className="font-medium text-[#18181B]">Headquarters &amp; Joinery Facility:</p>
-              <p><Link href="/locations/indore" className="hover:text-[#A07A4F] underline">Indore HQ &amp; Direct Factory</Link></p>
-              <p className="pt-2 font-medium text-[#18181B]">Active Regional Delivery Hubs:</p>
+              <p className="font-medium text-[#18181B]">Madhya Pradesh Core &amp; Factory Hubs:</p>
+              <ul className="space-y-1.5">
+                <li><Link href="/locations/indore" className="hover:text-[#A07A4F] underline">Commercial Fit-Outs Indore (HQ)</Link></li>
+                <li><Link href="/locations/office-interior-contractor-indore" className="hover:text-[#A07A4F] underline">Office Interior Contractor Indore</Link></li>
+                <li><Link href="/locations/retail-fit-out-contractor-indore" className="hover:text-[#A07A4F] underline">Retail Fit-Out Contractor Indore</Link></li>
+                <li><Link href="/locations/bhopal" className="hover:text-[#A07A4F] underline">Commercial Contractor Bhopal</Link></li>
+                <li><Link href="/locations/turnkey-interior-contractor-bhopal" className="hover:text-[#A07A4F] underline">Turnkey Interior Contractor Bhopal</Link></li>
+                <li><Link href="/locations/ujjain" className="hover:text-[#A07A4F] underline">Commercial Contractor Ujjain</Link></li>
+              </ul>
+              <p className="pt-2 font-medium text-[#18181B]">Pan-India Metro Hubs:</p>
               <p className="space-x-1.5">
-                <Link href="/locations/mumbai" className="hover:text-[#A07A4F] underline">Mumbai</Link> · 
-                <Link href="/locations/delhi-ncr" className="hover:text-[#A07A4F] underline">Delhi NCR</Link> · 
-                <Link href="/locations/hyderabad" className="hover:text-[#A07A4F] underline">Hyderabad</Link> · 
-                <Link href="/locations/bengaluru" className="hover:text-[#A07A4F] underline">Bengaluru</Link> · 
-                <Link href="/locations/bareilly" className="hover:text-[#A07A4F] underline">Bareilly</Link> · 
-                <Link href="/locations/pune" className="hover:text-[#A07A4F] underline">Pune</Link>
+                <Link href="/locations/mumbai" className="hover:text-[#A07A4F] underline">Mumbai</Link> ·{' '}
+                <Link href="/locations/delhi-ncr" className="hover:text-[#A07A4F] underline">Delhi NCR</Link> ·{' '}
+                <Link href="/locations/gurugram" className="hover:text-[#A07A4F] underline">Gurugram</Link> ·{' '}
+                <Link href="/locations/hyderabad" className="hover:text-[#A07A4F] underline">Hyderabad</Link> ·{' '}
+                <Link href="/locations/bengaluru" className="hover:text-[#A07A4F] underline">Bengaluru</Link> ·{' '}
+                <Link href="/locations/pune" className="hover:text-[#A07A4F] underline">Pune</Link> ·{' '}
+                <Link href="/locations/bareilly" className="hover:text-[#A07A4F] underline">Bareilly</Link>
               </p>
-              <div className="pt-4">
+              <p className="pt-1">
+                <Link href="/locations" className="text-[#A07A4F] hover:underline font-mono text-[11px]">All Delivery Hubs →</Link>
+              </p>
+              <div className="pt-3">
                 <a
                   href="https://wa.me/918959173790"
                   target="_blank"

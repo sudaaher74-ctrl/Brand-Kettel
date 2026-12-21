@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { serviceJsonLd, jsonLdScript } from '@/lib/structuredData';
+import { serviceJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/structuredData';
 import PageHero from '@/components/ui/PageHero';
 import SectionHeading from '@/components/ui/SectionHeading';
 import ProjectGrid from '@/components/ui/ProjectGrid';
@@ -11,10 +11,16 @@ import { LANDING } from '@/lib/landingContent';
 
 export const metadata: Metadata = pageMetadata({
   path: '/jewellery-showrooms',
-  title: 'Jewellery Showroom Interior Designers | Jewellery Store Interior Design',
-  description: 'Brand Kettle BuildSpaces specializes in Jewellery Showroom Fit-Out and Jewellery Display Solutions. We are leading Jewellery Showroom Interior Designers crafting secure, luminous retail environments.',
-  socialTitle: 'Jewellery Showroom Fit-Outs — Secure, Luminous, Fast',
-  socialDescription: 'Display counters, high-CRI lighting and secure millwork for PNG Jewellers, Giva and Indriya, prefabricated for fast-track handover.',
+  title: 'Jewellery Showroom Interior Designer & Fit-Out Contractor in India',
+  description: 'Brand Kettle BuildSpaces is a specialized jewellery showroom interior designer, jewellery showroom fit-out contractor, and jewellery store interior contractor delivering 95+ CRI lighting, reinforced display counters, and fast-track handovers.',
+  keywords: [
+    'Jewellery showroom interior designer',
+    'Jewellery showroom fit-out contractor',
+    'Jewellery store interior contractor',
+    'Jewellery display counter manufacturer India',
+  ],
+  socialTitle: 'Jewellery Showroom Interior Designer & Fit-Out Contractor',
+  socialDescription: 'High-CRI illumination, laminated security display counters, and 27-day fast-track jewellery showrooms for PNG Jewellers, Malabar Gold, Giva & Indriya.',
   image: '/imgs/commercial/jewellery-showroom-display.webp',
   imageAlt: 'Illuminated jewellery showroom display counters built by Brand Kettle BuildSpaces',
 });
@@ -39,19 +45,26 @@ export default async function JewelleryShowroomsPage() {
   const jewellery = await getJewelleryProjects();
 
   const serviceSchema = serviceJsonLd({
-    name: 'Jewellery Showroom Fit-Outs',
-    serviceType: 'Jewellery Showroom Interior Design',
-    description: 'Jewellery showroom interior design and fit-out: secure display counters, high-CRI illumination, bespoke millwork and vault-adjacent detailing, prefabricated for fast-track handover.',
+    name: 'Jewellery Showroom Interior Designer & Fit-Out Contractor',
+    serviceType: 'Jewellery Showroom Interior Design and Fit-Out',
+    description: 'Jewellery showroom interior designer and jewellery store interior contractor delivering high-CRI gold & diamond lighting, laminated security display counters, vault planning, and fast-track turnkey fit-outs.',
     path: '/jewellery-showrooms',
   });
+
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: 'Jewellery Showrooms', path: '/jewellery-showrooms' },
+  ]);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(serviceSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbs)} />
       <PageHero
-        eyebrow="Jewellery Showrooms"
-        title="Secure, luminous environments"
-        subtitle="Crafting bespoke Jewellery Store Interior Design that enhances high-value display."
+        eyebrow="Jewellery Showroom Fit-Out Contractor"
+        title="Jewellery showroom interior designer & turnkey contractor"
+        subtitle="Trusted jewellery store interior contractor crafting 95+ CRI lighting, reinforced laminated-glass display counters, and fast-track flagships."
         image="/imgs/commercial/malbargold1.jpg"
       />
 

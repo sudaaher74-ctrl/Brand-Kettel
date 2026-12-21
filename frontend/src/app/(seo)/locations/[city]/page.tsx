@@ -29,6 +29,7 @@ export async function generateMetadata({
     path: `/locations/${location.slug}`,
     title: location.title,
     description: location.description,
+    keywords: location.keywords,
     socialTitle: `${location.title} — Brand Kettle BuildSpaces`,
     socialDescription: location.description,
     image: location.heroImage,
@@ -53,7 +54,7 @@ export default async function LocationPage({
     '@type': 'Service',
     '@id': `${absoluteUrl(canonicalPath)}#service`,
     name: location.h1,
-    serviceType: 'Commercial Interior Fit-Out & Turnkey Contracting',
+    serviceType: location.serviceType ?? 'Commercial Interior Fit-Out & Turnkey Contracting',
     description: location.description,
     url: absoluteUrl(canonicalPath),
     provider: { '@id': ORGANIZATION_ID },
@@ -65,8 +66,8 @@ export default async function LocationPage({
 
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Locations', path: '/services' },
-    { name: location.city, path: canonicalPath },
+    { name: 'Locations', path: '/locations' },
+    { name: location.navLabel ?? location.city, path: canonicalPath },
   ]);
 
   return (
@@ -83,7 +84,7 @@ export default async function LocationPage({
         {/* Header Breadcrumb & Overline */}
         <div className="max-w-4xl mx-auto text-center mb-16 md:mb-20">
           <div className="flex items-center justify-center gap-2 font-mono text-[10px] md:text-xs uppercase tracking-[0.24em] font-semibold text-[#A07A4F] mb-4">
-            <span>Pan-India Regional Delivery</span>
+            <span>{location.isRegionalHighlight ? 'Madhya Pradesh Regional Hub' : 'Pan-India Regional Delivery'}</span>
             <span className="text-[#18181B]/30">·</span>
             <span>{location.region}</span>
           </div>
@@ -94,10 +95,49 @@ export default async function LocationPage({
             {location.description}
           </p>
           <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-[#EFE9DF] border border-[#18181B]/10 text-xs font-mono uppercase tracking-wider text-[#18181B]">
-            <span className="w-2 h-2 rounded-full bg-[#A07A4F] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#A07A4F] animate-pulse shrink-0" />
             <span>Local Proof: {location.localProof}</span>
           </div>
         </div>
+
+        {/* Regional Market Overview & Commercial Corridors Served */}
+        {(location.overview || location.commercialCorridors) && (
+          <section className="mb-16 bg-white border border-[#18181B]/15 p-8 sm:p-12">
+            {location.overview && (
+              <div className="max-w-4xl">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A07A4F] font-semibold block mb-3">
+                  Local Commercial Market Execution
+                </span>
+                {location.overview.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className="text-base sm:text-lg text-[#52525B] font-light leading-relaxed mb-5 last:mb-0"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            {location.commercialCorridors && location.commercialCorridors.length > 0 && (
+              <div className="mt-8 pt-8 border-t border-[#18181B]/15">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A07A4F] font-semibold mb-4">
+                  Active Commercial Districts, IT Parks &amp; Malls Served in {location.city}
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {location.commercialCorridors.map((corridor) => (
+                    <span
+                      key={corridor}
+                      className="px-3.5 py-2 bg-[#FAF8F5] border border-[#18181B]/15 font-mono text-xs text-[#18181B]"
+                    >
+                      {corridor}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* 2-Column: Regional Delivery Model & Hub Specs */}
         <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-stretch mb-20">
@@ -110,13 +150,13 @@ export default async function LocationPage({
                 Why Partner With Us in {location.city}?
               </h2>
               <p className="text-sm sm:text-base text-[#71717A] font-light leading-relaxed mt-4">
-                Brand Kettle BuildSpaces executes turnkey commercial projects in <strong className="text-[#18181B] font-medium">{location.city}</strong> through a proven hybrid delivery model: precision millwork and bespoke joinery are prefabricated in our direct Indore factory, while dedicated on-site civil and MEP engineering teams manage installation, testing, and handover on the ground.
+                Brand Kettle BuildSpaces executes turnkey commercial projects in <strong className="text-[#18181B] font-medium">{location.city}</strong> through a proven hybrid delivery model: precision millwork and bespoke joinery are prefabricated in our direct Indore CNC factory, while dedicated on-site civil and MEP engineering teams manage installation, testing, and handover on the ground.
               </p>
 
               <ul className="space-y-3.5 pt-6">
                 <li className="flex items-center gap-3 text-sm text-[#18181B] font-light">
                   <span className="w-6 h-6 bg-[#18181B] text-[#FAF8F5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  Single-Contract Turnkey Accountability (Civil, MEP, Joinery, FF&E)
+                  Single-Contract Turnkey Accountability (Civil, MEP, Joinery, FF&amp;E)
                 </li>
                 <li className="flex items-center gap-3 text-sm text-[#18181B] font-light">
                   <span className="w-6 h-6 bg-[#18181B] text-[#FAF8F5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
@@ -129,12 +169,18 @@ export default async function LocationPage({
               </ul>
             </div>
 
-            <div className="pt-6">
+            <div className="pt-6 flex flex-wrap gap-3">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-[#18181B] text-[#FAF8F5] hover:bg-[#A07A4F] hover:text-white font-mono text-[11px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 shadow-sm"
               >
                 Start Your Project in {location.city} →
+              </Link>
+              <Link
+                href="/resources/fit-out-cost-calculator"
+                className="inline-flex items-center gap-2 px-6 py-4 border border-[#18181B]/25 text-[#18181B] hover:border-[#A07A4F] hover:text-[#A07A4F] font-mono text-[11px] uppercase tracking-[0.18em] font-semibold transition-all"
+              >
+                Cost Calculator
               </Link>
             </div>
           </div>
@@ -147,13 +193,13 @@ export default async function LocationPage({
                 </svg>
               </div>
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A07A4F] font-semibold block mb-2">
-                Pan-India Logistics Pipeline
+                Central India CNC Factory Backbone
               </span>
               <h3 className="font-display font-light text-2xl text-white uppercase mb-4">
                 Delivering Excellence to {location.city}
               </h3>
               <p className="text-sm text-white/70 font-light leading-relaxed mb-6">
-                Our Central India factory in Indore serves as our national manufacturing backbone. Freight connectivity allows us to dispatch finished joinery, modular furniture, and architectural metalwork directly to commercial sites in {location.city} within 24–48 hours, fully protected and ready for rapid installation.
+                Our Central India factory in Scheme No. 78, Vijay Nagar, Indore serves as our national manufacturing backbone. Direct highway logistics enable rapid dispatch of finished CNC joinery, modular workstations, and architectural metalwork directly to commercial job sites in {location.city} — fully protected and ready for fast modular assembly.
               </p>
             </div>
 
@@ -177,6 +223,56 @@ export default async function LocationPage({
           </div>
         </div>
 
+        {/* Core Commercial Scopes Delivered in This City */}
+        {location.coreOfferings && location.coreOfferings.length > 0 && (
+          <section className="mb-20">
+            <div className="border-b border-[#18181B]/15 pb-4 mb-10">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A07A4F] font-semibold block mb-1">
+                Commercial Scopes in {location.city}
+              </span>
+              <h2 className="font-display font-light text-3xl sm:text-4xl text-[#18181B] uppercase">
+                Interior Contracting Services Delivered
+              </h2>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {location.coreOfferings.map((item, idx) => (
+                <div key={item.title} className="bg-white border border-[#18181B]/15 p-7">
+                  <span className="font-mono text-xs text-[#A07A4F] font-semibold">
+                    {String(idx + 1).padStart(2, '0')} /
+                  </span>
+                  <h3 className="mt-2 font-display font-medium text-xl text-[#18181B]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-[#52525B] font-light leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Step-by-Step Regional Execution Workflow */}
+        {location.processHighlights && location.processHighlights.length > 0 && (
+          <section className="mb-20 bg-[#18181B] text-[#FAF8F5] p-8 sm:p-12">
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A07A4F] font-semibold block mb-2">
+              Execution Playbook
+            </span>
+            <h2 className="font-display font-light text-3xl sm:text-4xl text-white uppercase mb-10">
+              How We Deliver Your {location.city} Fit-Out Step by Step
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {location.processHighlights.map((stage) => (
+                <div key={stage.step} className="border border-white/15 bg-white/[0.03] p-6">
+                  <span className="font-mono text-xs text-[#A07A4F] font-semibold">{stage.step} /</span>
+                  <h3 className="mt-2 font-display text-lg font-medium text-white">{stage.title}</h3>
+                  <p className="mt-3 text-sm text-white/70 font-light leading-relaxed">{stage.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Featured Local Projects Grid */}
         {location.featuredProjects.length > 0 && (
           <section className="mb-20">
@@ -186,7 +282,7 @@ export default async function LocationPage({
                   Proven Execution
                 </span>
                 <h2 className="font-display font-light text-3xl sm:text-4xl text-[#18181B] uppercase">
-                  Delivered Projects Serving {location.city}
+                  Delivered Projects &amp; Benchmarks for {location.city}
                 </h2>
               </div>
               <Link
@@ -197,7 +293,7 @@ export default async function LocationPage({
               </Link>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className={`grid gap-8 ${location.featuredProjects.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
               {location.featuredProjects.map((p) => (
                 <div
                   key={p.slug}
@@ -262,7 +358,7 @@ export default async function LocationPage({
                 <h3 className="font-display font-medium text-lg text-[#18181B] uppercase">
                   {op.heading}
                 </h3>
-                <p className="text-sm text-[#71717A] font-light leading-relaxed">
+                <p className="text-sm text-[#52525B] font-light leading-relaxed">
                   {op.text}
                 </p>
               </div>
@@ -270,7 +366,7 @@ export default async function LocationPage({
           </div>
         </section>
 
-        {/* Localized FAQ Accordion / List */}
+        {/* Localized FAQ List */}
         <section className="mb-20">
           <div className="border-b border-[#18181B]/15 pb-4 mb-8">
             <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A07A4F] font-semibold block mb-1">
@@ -286,7 +382,7 @@ export default async function LocationPage({
                 <h3 className="font-display font-medium text-lg text-[#18181B] sm:col-span-1">
                   {faq.q}
                 </h3>
-                <p className="text-sm text-[#71717A] font-light leading-relaxed sm:col-span-2">
+                <p className="text-sm text-[#52525B] font-light leading-relaxed sm:col-span-2">
                   {faq.a}
                 </p>
               </div>
@@ -294,11 +390,39 @@ export default async function LocationPage({
           </div>
         </section>
 
+        {/* Related Services & Guides */}
+        {location.relatedServices && location.relatedServices.length > 0 && (
+          <section className="mb-12 pt-8 border-t border-[#18181B]/15">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#71717A] mb-4">
+              Related Commercial Capabilities &amp; Resources:
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {location.relatedServices.map((s) => (
+                <Link
+                  key={s.href}
+                  href={s.href}
+                  className="px-4 py-2 bg-[#EFE9DF] border border-[#18181B]/15 hover:border-[#A07A4F] text-xs font-mono uppercase tracking-wider text-[#18181B] hover:text-[#A07A4F] transition-all"
+                >
+                  {s.label} →
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Other City Links */}
         <section className="pt-8 border-t border-[#18181B]/15">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#71717A] mb-4">
-            Explore Other Commercial Delivery Hubs:
-          </p>
+          <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#71717A]">
+              Explore Other Commercial Delivery Hubs:
+            </p>
+            <Link
+              href="/locations"
+              className="font-mono text-xs uppercase tracking-wider text-[#A07A4F] hover:underline"
+            >
+              All Locations Directory →
+            </Link>
+          </div>
           <div className="flex flex-wrap gap-3">
             {LOCATIONS_DATA.filter((l) => l.slug !== location.slug).map((l) => (
               <Link
@@ -306,7 +430,7 @@ export default async function LocationPage({
                 href={`/locations/${l.slug}`}
                 className="px-4 py-2 bg-white border border-[#18181B]/15 hover:border-[#A07A4F] text-xs font-mono uppercase tracking-wider text-[#18181B] hover:text-[#A07A4F] transition-all"
               >
-                {l.city} Hub →
+                {l.navLabel ?? `${l.city} Hub`} →
               </Link>
             ))}
           </div>

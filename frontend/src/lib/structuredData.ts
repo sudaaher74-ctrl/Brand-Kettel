@@ -11,12 +11,16 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 /** Cities where projects are actually executed — used for areaServed. */
 export const AREAS_SERVED = [
+  'Indore',
+  'Bhopal',
+  'Ujjain',
   'Mumbai',
   'Delhi NCR',
+  'Gurugram',
   'Hyderabad',
   'Bengaluru',
+  'Pune',
   'Bareilly',
-  'Indore',
 ] as const;
 
 export const TELEPHONE = '+918959173790';
@@ -46,7 +50,7 @@ export const generalContractorJsonLd = {
   ],
   legalName: 'Brand Kettle BuildSpaces Pvt. Ltd.',
   description:
-    'Brand Kettle BuildSpaces is a design-build and commercial fit-out firm headquartered in Indore, delivering turnkey interior solutions across India.',
+    'Brand Kettle BuildSpaces is a turnkey commercial fit-out company and commercial interior contractor in India, headquartered in Indore with an in-house CNC joinery factory delivering corporate office fit-outs, office interior design, retail store fit-outs, jewellery showrooms, commercial renovations, and custom institutional & library furniture across Indore, Bhopal, Ujjain, and pan-India.',
   url: SITE_URL,
   logo: {
     '@type': 'ImageObject',
@@ -86,11 +90,15 @@ export const generalContractorJsonLd = {
   },
   knowsAbout: [
     'Commercial fit-outs',
-    'Design-build delivery',
-    'Turnkey interior solutions',
-    'Retail fit-outs',
-    'Jewellery showroom design',
-    'Custom joinery manufacturing',
+    'Turnkey commercial interior contracting',
+    'Corporate office fit-outs',
+    'Office interior design and space planning',
+    'Retail store design and fit-out',
+    'Jewellery showroom interior design and fit-out',
+    'Custom commercial furniture and joinery manufacturing',
+    'Institutional and library furniture manufacturing',
+    'Commercial interior renovation and refurbishment',
+    'Design-build interior execution',
   ],
   openingHoursSpecification: [
     {

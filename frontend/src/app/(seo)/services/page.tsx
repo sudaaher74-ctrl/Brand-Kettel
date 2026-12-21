@@ -4,12 +4,24 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { SERVICES_DATA } from '@/lib/servicesData';
 import { INDUSTRIES } from '@/lib/landingContent';
+import { LOCATIONS_DATA } from '@/lib/locationsData';
 import { breadcrumbJsonLd, jsonLdScript } from '@/lib/structuredData';
 
 export const metadata: Metadata = pageMetadata({
   path: '/services',
-  title: 'Turnkey Commercial Interior Services & Fit-Out Capabilities',
-  description: 'Explore our full spectrum of turnkey commercial interior services: corporate office fit-outs, luxury retail environments, jewellery showrooms, and bespoke factory joinery across India.',
+  title: 'Commercial Fit-Out & Turnkey Interior Services in India',
+  description: 'Explore turnkey commercial interior services by Brand Kettle BuildSpaces: commercial fit-outs, corporate office fit-outs, office space planning, retail store fit-outs, jewellery showrooms, commercial renovations, and custom commercial & library furniture across Indore, Bhopal, Ujjain, and India.',
+  keywords: [
+    'Commercial fit-out company in India',
+    'Turnkey commercial interior contractor in India',
+    'Corporate office fit-out contractor',
+    'Office interior design company',
+    'Retail fit-out contractor',
+    'Jewellery showroom fit-out contractor',
+    'Commercial furniture manufacturer in India',
+    'Institutional furniture manufacturer',
+    'Commercial interior renovation contractor',
+  ],
   socialTitle: 'Commercial Interior Services & Disciplines — Brand Kettle BuildSpaces',
   socialDescription: 'End-to-end commercial architecture, engineering, in-house joinery and on-site fit-out execution delivered across India.',
   image: '/imgs/commercial/gucci.webp',
@@ -209,6 +221,34 @@ export default function ServicesDirectoryPage() {
                 <span className="text-[10px] font-mono uppercase text-[#71717A] group-hover:text-[#18181B]">
                   View Sector →
                 </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Regional Delivery Hubs */}
+        <section className="mb-20 border-t border-[#18181B]/15 pt-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A07A4F] font-semibold block mb-1">
+                Regional &amp; City Execution Hubs
+              </span>
+              <h2 className="font-display font-light text-3xl sm:text-4xl text-[#18181B] uppercase">
+                Where We Deliver Turnkey Fit-Outs
+              </h2>
+            </div>
+            <Link href="/locations" className="font-mono text-xs uppercase tracking-wider text-[#A07A4F] hover:underline">
+              Explore All Locations →
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {LOCATIONS_DATA.map((loc) => (
+              <Link
+                key={loc.slug}
+                href={`/locations/${loc.slug}`}
+                className="px-4 py-2.5 bg-white border border-[#18181B]/15 hover:border-[#A07A4F] text-xs font-mono uppercase tracking-wider text-[#18181B] hover:text-[#A07A4F] transition-all"
+              >
+                {loc.navLabel ?? `${loc.city} Commercial Hub`} →
               </Link>
             ))}
           </div>

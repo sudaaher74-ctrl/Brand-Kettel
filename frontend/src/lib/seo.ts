@@ -7,6 +7,8 @@ export type PageSeo = {
   title: string;
   /** <meta name="description"> */
   description: string;
+  /** Optional focused keywords for metadata completeness. */
+  keywords?: string[];
   /** og:title / twitter:title — written for a share card, not for SERPs. */
   socialTitle: string;
   /** og:description / twitter:description */
@@ -29,6 +31,7 @@ export function pageMetadata(seo: PageSeo): Metadata {
   return {
     title: seo.title,
     description: seo.description,
+    ...(seo.keywords && seo.keywords.length > 0 ? { keywords: seo.keywords } : {}),
     alternates: { canonical: seo.path },
     robots: { index: true, follow: true },
     openGraph: {

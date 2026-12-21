@@ -63,23 +63,23 @@ export default function HomePage() {
             {/* Overline with Horizontal Rule */}
             <div data-hero-copy className="flex items-center gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#18181B] font-semibold mb-8 lg:text-[#FAF8F5]">
               <span className="w-8 h-[1.5px] bg-[#18181B] lg:bg-[#FAF8F5]" />
-              <span>SPACES. CRAFTED WITH INTENTION.</span>
+              <span>COMMERCIAL FIT-OUT COMPANY IN INDIA · TURNKEY INTERIORS</span>
             </div>
 
             {/* Headline */}
             <h1 data-hero-copy className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.2rem] font-light leading-[0.93] text-[#18181B] tracking-tight lg:text-[#FAF8F5]">
-              Architecture<br />
-              that elevates<br />
-              <em className="font-serif italic font-normal text-[#60694B] lg:text-[#D6B47E]">life.</em>
+              Turnkey commercial<br />
+              interiors that<br />
+              <em className="font-serif italic font-normal text-[#60694B] lg:text-[#D6B47E]">perform.</em>
             </h1>
 
             {/* Editorial Narrative */}
             <p data-hero-copy className="mt-8 max-w-lg text-base sm:text-lg leading-relaxed text-[#52525B] font-light lg:text-white/85">
-              Brand Kettle is an architecture and interiors studio creating timeless spaces that balance beauty, purpose, and place.
+              Brand Kettle BuildSpaces is a turnkey commercial interior contractor in India delivering corporate office fit-outs, retail stores, jewellery showrooms, commercial renovations, and in-house factory joinery across Indore, Bhopal, Ujjain, and pan-India.
             </p>
 
-            {/* Rectangular Atelier Action Button */}
-            <div data-hero-copy className="mt-10">
+            {/* Rectangular Atelier Action Buttons */}
+            <div data-hero-copy className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/portfolio"
                 data-cursor-text="EXPLORE"
@@ -87,6 +87,12 @@ export default function HomePage() {
               >
                 <span>EXPLORE OUR WORK</span>
                 <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3 border border-[#18181B]/30 px-7 py-4 text-xs font-mono uppercase tracking-[0.18em] font-medium text-[#18181B] hover:border-[#A07A4F] hover:text-[#A07A4F] transition-colors lg:border-[#FAF8F5]/40 lg:text-[#FAF8F5] lg:hover:border-[#D6B47E] lg:hover:text-[#D6B47E]"
+              >
+                <span>REQUEST BOQ</span>
               </Link>
             </div>
 
@@ -136,6 +142,185 @@ export default function HomePage() {
       <HomePrecision />
 
       <HomeClients />
+
+      {/* ─────────────────────────────────────────────────────────────
+          08. SECTION 04 / COMMERCIAL CAPABILITIES & REGIONAL HUBS
+          ───────────────────────────────────────────────────────────── */}
+      <section aria-labelledby="home-capabilities-title" className="border-t border-[#18181B]/15 bg-[#FAF8F5] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1480px] px-5 lg:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#18181B]/15 pb-8 mb-12">
+            <div>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#A07A4F]">
+                04 / Commercial Capabilities &amp; Pan-India Hubs
+              </p>
+              <h2 id="home-capabilities-title" className="mt-4 font-display text-3xl sm:text-5xl font-light text-[#18181B] tracking-tight">
+                Turnkey commercial fit-outs,{' '}
+                <em className="font-serif italic font-normal text-[#A07A4F]">engineered end to end.</em>
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="font-mono text-xs uppercase tracking-[0.18em] text-[#18181B] border-b border-[#18181B] pb-1 hover:text-[#A07A4F] hover:border-[#A07A4F] transition-colors self-start md:self-end"
+            >
+              Explore All Services →
+            </Link>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+            {[
+              {
+                href: '/commercial-fit-outs',
+                tag: 'Pan-India Turnkey',
+                title: 'Commercial Fit-Outs',
+                desc: 'Commercial fit-out company in India handling bare-shell civil works, MEP, ceilings, lighting, and custom joinery under one contract.',
+              },
+              {
+                href: '/services/corporate-office-fit-outs',
+                tag: 'Enterprise Workplaces',
+                title: 'Corporate Office Fit-Outs',
+                desc: 'Corporate office fit-out contractor delivering acoustic boardrooms, workstation benching, HVAC, and fast-track workplace handovers.',
+              },
+              {
+                href: '/services/office-interior-design',
+                tag: 'Workplace Strategy',
+                title: 'Office Interior Design & Space Planning',
+                desc: 'Office space planning and corporate workplace design company optimizing headcount density, ergonomics, daylight, and acoustic comfort.',
+              },
+              {
+                href: '/services/turnkey-interior-solutions',
+                tag: 'Design + Build',
+                title: 'Turnkey Interior Solutions',
+                desc: 'Turnkey interior contractor in India uniting architectural design, BOQ engineering, in-house manufacturing, and on-site execution.',
+              },
+              {
+                href: '/retail-fit-outs',
+                tag: 'Flagships & Malls',
+                title: 'Retail Fit-Outs',
+                desc: 'Retail fit-out contractor and retail store design company executing luxury brand flagships, mall units, and multi-city store rollouts.',
+              },
+              {
+                href: '/jewellery-showrooms',
+                tag: 'High-Security Retail',
+                title: 'Jewellery Showrooms',
+                desc: 'Jewellery showroom interior designer and fit-out contractor specializing in 95+ CRI lighting, laminated security counters, and rapid delivery.',
+              },
+              {
+                href: '/custom-furniture',
+                tag: 'In-House CNC Factory',
+                title: 'Custom Commercial Furniture & Joinery',
+                desc: 'Commercial furniture and joinery manufacturer in India producing reception desks, retail fixtures, wall paneling, and modular workstations.',
+              },
+              {
+                href: '/library-institutional-furniture',
+                tag: 'Campuses & Libraries',
+                title: 'Institutional & Library Furniture',
+                desc: 'Institutional and library furniture manufacturer supplying heavy-duty library shelving, study carrels, reading tables, and campus seating.',
+              },
+              {
+                href: '/services/commercial-renovation-refurbishment',
+                tag: 'Zero-Disruption Retrofits',
+                title: 'Commercial Renovation & Refurbishment',
+                desc: 'Commercial interior renovation and office refurbishment contractor executing phased, weekend, and night-shift workspace modernizations.',
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group border border-[#18181B]/15 bg-white p-7 flex flex-col justify-between hover:border-[#A07A4F] transition-colors"
+              >
+                <div>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#A07A4F] font-semibold">
+                    {item.tag}
+                  </span>
+                  <h3 className="mt-3 font-display text-xl font-medium text-[#18181B] group-hover:text-[#A07A4F] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm font-light leading-relaxed text-[#71717A]">
+                    {item.desc}
+                  </p>
+                </div>
+                <span className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#18181B] group-hover:text-[#A07A4F]">
+                  View Scope &amp; Details <ArrowRight className="size-3" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Madhya Pradesh Core & Pan-India Locations Strip */}
+          <div className="border border-[#18181B]/15 bg-[#F2EDE4] p-7 sm:p-10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A07A4F] font-semibold">
+                  Central India Manufacturing Base &amp; Active Service Hubs
+                </p>
+                <h3 className="mt-2 font-display text-2xl sm:text-3xl font-light text-[#18181B]">
+                  Commercial Interior Contractors in Indore, Bhopal, Ujjain &amp; Across India
+                </h3>
+              </div>
+              <Link
+                href="/locations"
+                className="font-mono text-xs uppercase tracking-[0.16em] text-[#18181B] hover:text-[#A07A4F] underline underline-offset-4 shrink-0"
+              >
+                All City Delivery Hubs →
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                { href: '/locations/indore', label: 'Commercial Fit-Out Company in Indore' },
+                { href: '/locations/office-interior-contractor-indore', label: 'Office Interior Contractor in Indore' },
+                { href: '/locations/retail-fit-out-contractor-indore', label: 'Retail Fit-Out Contractor in Indore' },
+                { href: '/locations/bhopal', label: 'Commercial Interior Contractor in Bhopal' },
+                { href: '/locations/turnkey-interior-contractor-bhopal', label: 'Turnkey Interior Contractor in Bhopal' },
+                { href: '/locations/ujjain', label: 'Commercial Interior Contractor in Ujjain' },
+                { href: '/locations/mumbai', label: 'Mumbai' },
+                { href: '/locations/delhi-ncr', label: 'Delhi NCR' },
+                { href: '/locations/bengaluru', label: 'Bengaluru' },
+                { href: '/locations/hyderabad', label: 'Hyderabad' },
+                { href: '/locations/pune', label: 'Pune' },
+                { href: '/locations/gurugram', label: 'Gurugram' },
+              ].map((loc) => (
+                <Link
+                  key={loc.href}
+                  href={loc.href}
+                  className="bg-white border border-[#18181B]/15 px-3.5 py-2 text-xs font-mono text-[#18181B] hover:border-[#A07A4F] hover:text-[#A07A4F] transition-colors"
+                >
+                  {loc.label} →
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          09. SECTION 05 / FREQUENTLY ASKED QUESTIONS (SYNCED WITH JSON-LD)
+          ───────────────────────────────────────────────────────────── */}
+      <section aria-labelledby="home-faq-title" className="border-t border-[#18181B]/15 bg-[#F2EDE4] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1480px] px-5 lg:px-10">
+          <div className="max-w-3xl mb-12">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#A07A4F]">
+              05 / Commercial Fit-Out FAQ
+            </p>
+            <h2 id="home-faq-title" className="mt-4 font-display text-3xl sm:text-5xl font-light text-[#18181B] tracking-tight">
+              Questions enterprises ask before starting a{' '}
+              <em className="font-serif italic font-normal text-[#A07A4F]">turnkey project.</em>
+            </h2>
+          </div>
+
+          <div className="divide-y divide-[#18181B]/15 border-y border-[#18181B]/15">
+            {HOME_FAQS.map((faq) => (
+              <div key={faq.q} className="grid gap-4 py-7 lg:grid-cols-12 lg:gap-10">
+                <h3 className="font-display text-lg font-medium text-[#18181B] lg:col-span-5">
+                  {faq.q}
+                </h3>
+                <p className="text-sm leading-7 font-light text-[#52525B] lg:col-span-7">
+                  {faq.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
 
       {/* ─────────────────────────────────────────────────────────────
