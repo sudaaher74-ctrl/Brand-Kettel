@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = pageMetadata({
   path: '/careers',
-  title: 'Careers — Brand Kettle BuildSpaces',
+  title: 'Careers in Commercial Interiors',
   description: 'Join the Brand Kettle team. Explore careers in commercial architecture, turnkey fit-outs, project management, and joinery manufacturing across India.',
   socialTitle: 'Careers at Brand Kettle BuildSpaces',
   socialDescription: 'Roles in commercial architecture, site project management and factory joinery, on live pan-India fit-out projects.',

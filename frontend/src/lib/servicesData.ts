@@ -118,7 +118,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     name: 'Office Interior Design & Space Planning',
     h1: 'Office Interior Design & Corporate Space Planning Company',
     eyebrow: 'Corporate Workplace Design Company',
-    title: 'Office Interior Design Company | Office Space Planning & Workplace Design',
+    title: 'Office Interior Design Company | Office Space Planning, India',
     description:
       'Brand Kettle BuildSpaces is a specialized office interior design company, office space planning company, and corporate workplace design company engineering ergonomic, acoustic, brand-aligned offices across India.',
     keywords: [
@@ -211,7 +211,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     name: 'Corporate Office Fit-Outs',
     h1: 'Corporate Office Fit-Out Contractor & Turnkey Office Interiors',
     eyebrow: 'Office Interior Fit-Out Company',
-    title: 'Corporate Office Fit-Out Contractor | Turnkey Office Interior Company India',
+    title: 'Corporate Office Fit-Out Contractor | Turnkey Offices in India',
     description:
       'Brand Kettle BuildSpaces is a corporate office fit-out contractor, office interior fit-out company, and turnkey office interior contractor delivering bare-shell to handover corporate headquarters, IT offices, and flexible workspaces across India.',
     keywords: [
@@ -358,7 +358,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     name: 'Commercial Renovation & Refurbishment',
     h1: 'Commercial Interior Renovation & Office Refurbishment Contractor',
     eyebrow: 'Commercial Refurbishment Company',
-    title: 'Commercial Interior Renovation Contractor | Office Renovation & Refurbishment Company',
+    title: 'Commercial Interior Renovation Contractor | Office Renovation',
     description:
       'Brand Kettle BuildSpaces is a turnkey commercial interior renovation contractor, office renovation contractor, and commercial refurbishment company modernizing offices, retail stores, showrooms, and hotels across India with minimal downtime.',
     keywords: [

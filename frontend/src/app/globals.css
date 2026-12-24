@@ -320,3 +320,76 @@
     stroke-dashoffset: 0;
   }
 }
+
+
+.topographic-lines {
+  background: url('/imgs/topographic-lines.svg') center / 100% 100% no-repeat;
+}
+
+/* Card styles that repeat many times on a page. Named once here so the HTML
+   doesn't carry the same long class list for every card. */
+@layer components {
+  .project-card-1 {
+    @apply relative w-full aspect-[4/3] sm:aspect-square bg-[#F2EDE4] overflow-hidden border border-[#18181B]/15 hover:border-[#18181B]/60 transition-all duration-500 shadow-sm;
+  }
+  .project-card-2 {
+    @apply object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.8,0.2,1)];
+  }
+  .project-card-3 {
+    @apply absolute inset-0 bg-gradient-to-t from-[#121214]/90 via-[#121214]/30 to-transparent pointer-events-none;
+  }
+  .project-card-4 {
+    @apply absolute top-4 left-4 right-4 flex items-center justify-between z-10 pointer-events-none;
+  }
+  .project-card-5 {
+    @apply px-3 py-1 bg-[#FAF8F5]/90 backdrop-blur-md border border-[#18181B]/15 font-mono text-[9px] uppercase tracking-[0.2em] font-semibold text-[#A07A4F];
+  }
+  .project-card-6 {
+    @apply px-3 py-1 bg-[#FAF8F5]/90 backdrop-blur-md border border-[#18181B]/15 font-mono text-[9px] text-[#18181B] tracking-wider;
+  }
+  .project-card-7 {
+    @apply absolute bottom-0 inset-x-0 p-6 sm:p-8 z-10 flex flex-col justify-end;
+  }
+  .project-card-8 {
+    @apply font-mono text-[10px] uppercase tracking-[0.22em] text-[#A07A4F] mb-1 block;
+  }
+  .project-card-9 {
+    @apply font-display font-light text-2xl sm:text-3xl text-white uppercase tracking-tight group-hover:text-[#A07A4F] transition-colors duration-300;
+  }
+  .project-card-10 {
+    @apply mt-3 flex items-center justify-between;
+  }
+  .project-card-11 {
+    @apply text-xs text-white/70 font-light;
+  }
+  .project-card-12 {
+    @apply w-8 h-8 rounded-full bg-[#FAF8F5] text-[#18181B] group-hover:bg-[#A07A4F] group-hover:text-white flex items-center justify-center text-xs font-bold transition-all duration-300 shrink-0 shadow-sm;
+  }
+  .post-card-1 {
+    @apply block bg-white border border-[#18181B]/15 hover:border-[#A07A4F] transition-all duration-300 overflow-hidden shadow-sm flex flex-col justify-between;
+  }
+  .post-card-2 {
+    @apply relative aspect-[16/10] overflow-hidden bg-black/10;
+  }
+  .post-card-3 {
+    @apply object-cover transition-transform duration-700 ease-out group-hover:scale-105;
+  }
+  .post-card-4 {
+    @apply absolute top-3 left-3 bg-[#18181B]/80 backdrop-blur-sm px-2.5 py-1 text-[9px] font-mono uppercase tracking-wider text-[#FAF8F5];
+  }
+  .post-card-5 {
+    @apply absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-0.5 text-[9px] font-mono text-[#18181B];
+  }
+  .post-card-6 {
+    @apply text-[10px] font-mono uppercase tracking-widest text-[#A07A4F] mb-2;
+  }
+  .post-card-7 {
+    @apply font-display font-light text-xl text-[#18181B] uppercase leading-snug mb-3 group-hover:text-[#A07A4F] transition-colors;
+  }
+  .post-card-8 {
+    @apply text-xs text-[#71717A] font-light leading-relaxed line-clamp-3;
+  }
+  .post-card-9 {
+    @apply font-mono text-xs uppercase tracking-wider text-[#A07A4F] font-semibold group-hover:underline;
+  }
+}

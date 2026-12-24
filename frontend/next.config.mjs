@@ -77,6 +77,8 @@ const nextConfig = {
   compress: true,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Fewer widths than the default eight: each one adds a line per image to the HTML.
+    deviceSizes: [640, 1080, 1920, 2560],
     remotePatterns: [
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: 'images.unsplash.com' },

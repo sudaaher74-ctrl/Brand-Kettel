@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { META_DESCRIPTIONS } from './metaDescriptions';
+import { fitDescription, fitTitle } from './searchText';
 
 export type PageSeo = {
   /** Route-relative canonical path, e.g. '/contact'. */
   path: string;
-  /** Browser <title> — the root layout template appends the brand. */
+  /** Browser <title> — the brand is added once, when there is room for it. */
   title: string;
   /** <meta name="description"> */
   description: string;
@@ -29,8 +31,8 @@ export type PageSeo = {
  */
 export function pageMetadata(seo: PageSeo): Metadata {
   return {
-    title: seo.title,
-    description: seo.description,
+    title: { absolute: fitTitle(seo.title) },
+    description: META_DESCRIPTIONS[seo.path] ?? fitDescription(seo.description),
     ...(seo.keywords && seo.keywords.length > 0 ? { keywords: seo.keywords } : {}),
     alternates: { canonical: seo.path },
     robots: { index: true, follow: true },

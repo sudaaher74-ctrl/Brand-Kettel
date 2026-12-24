@@ -26,11 +26,11 @@ export const metadata: Metadata = {
   // with loopback origins additionally rejected — see src/lib/site.ts.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Commercial Fit-Out Company in India | Turnkey Interior Contractor — Brand Kettle',
+    default: 'Commercial Fit-Out Company in India | Brand Kettle BuildSpaces',
     template: '%s | Brand Kettle BuildSpaces',
   },
   description:
-    'Brand Kettle BuildSpaces is a turnkey commercial fit-out company in India headquartered in Indore. We deliver corporate office fit-outs, office space planning, retail store fit-outs, jewellery showrooms, commercial renovations, and custom commercial & library furniture across Indore, Bhopal, Ujjain, and pan-India.',
+    'Turnkey commercial fit-out company in India, based in Indore. Offices, retail stores, jewellery showrooms, renovations and custom furniture.',
   keywords: [
     'Commercial fit-out company in India',
     'Turnkey commercial interior contractor in India',

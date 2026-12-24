@@ -11,7 +11,7 @@ import { LANDING } from '@/lib/landingContent';
 
 export const metadata: Metadata = pageMetadata({
   path: '/library-institutional-furniture',
-  title: 'Institutional & Library Furniture Manufacturer | Custom Library Furniture Company',
+  title: 'Institutional & Library Furniture Manufacturer in India',
   description: 'Brand Kettle BuildSpaces is a leading institutional furniture manufacturer, library furniture manufacturer, and custom library furniture company supplying heavy-duty library bookstacks, study carrels, reading tables, and campus furniture pan-India.',
   keywords: [
     'Institutional furniture manufacturer',

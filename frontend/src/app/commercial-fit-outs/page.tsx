@@ -11,7 +11,7 @@ import { LANDING } from '@/lib/landingContent';
 
 export const metadata: Metadata = pageMetadata({
   path: '/commercial-fit-outs',
-  title: 'Commercial Fit-Out Company in India | Turnkey Commercial Interior Contractor',
+  title: 'Commercial Fit-Out Company in India | Turnkey Interior Contractor',
   description: 'Brand Kettle BuildSpaces is a leading commercial fit-out company in India and turnkey commercial interior contractor in India. Full-service commercial interior fit-out company for corporate offices, retail stores, and showrooms pan-India.',
   keywords: [
     'Commercial fit-out company in India',

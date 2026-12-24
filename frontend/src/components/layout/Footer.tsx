@@ -89,6 +89,7 @@ export default function Footer() {
               <li><Link href="/resources/office-interior-planning-checklist" className="hover:text-[#18181B] transition-colors">Office Planning Checklist</Link></li>
               <li><Link href="/resources/commercial-interior-faq-hub" className="hover:text-[#18181B] transition-colors">Commercial FAQ Hub</Link></li>
               <li><Link href="/blog" className="hover:text-[#18181B] transition-colors">Insights &amp; Guides</Link></li>
+              <li><Link href="/careers" className="hover:text-[#18181B] transition-colors">Careers</Link></li>
               <li><Link href="/contact" className="hover:text-[#18181B] transition-colors">Contact Studio</Link></li>
             </ul>
           </div>

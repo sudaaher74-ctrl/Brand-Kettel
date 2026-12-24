@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, jsonLdScript } from '@/lib/structuredData';
 
 export const metadata: Metadata = pageMetadata({
   path: '/blog',
-  title: 'Commercial Interior Insights, Costs & Guides — Brand Kettle',
+  title: 'Commercial Interior Insights, Costs & Guides',
   description: 'Practical guides, cost breakdowns, and technical insights on commercial fit-outs, jewellery showroom lighting, and fast-track turnkey execution from Brand Kettle BuildSpaces.',
   socialTitle: 'Commercial Interior Insights & Engineering Guides — Brand Kettle',
   socialDescription: 'Project breakdowns, material notes and delivery lessons from live turnkey fit-outs across India.',
@@ -161,40 +161,40 @@ export default async function BlogPage() {
             <Link
               key={p.id || p.slug}
               href={`/blog/${p.slug}`}
-              className="group block bg-white border border-[#18181B]/15 hover:border-[#A07A4F] transition-all duration-300 overflow-hidden shadow-sm flex flex-col justify-between"
+              className="group post-card-1"
             >
               <div>
-                <div className="relative aspect-[16/10] overflow-hidden bg-black/10">
+                <div className="post-card-2">
                   <Image
                     src={p.coverImage}
                     alt={p.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="post-card-3"
                   />
-                  <div className="absolute top-3 left-3 bg-[#18181B]/80 backdrop-blur-sm px-2.5 py-1 text-[9px] font-mono uppercase tracking-wider text-[#FAF8F5]">
+                  <div className="post-card-4">
                     {p.category}
                   </div>
-                  <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-0.5 text-[9px] font-mono text-[#18181B]">
+                  <div className="post-card-5">
                     {p.readTime}
                   </div>
                 </div>
 
                 <div className="p-6">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#A07A4F] mb-2">
+                  <div className="post-card-6">
                     {p.publishedAt}
                   </div>
-                  <h3 className="font-display font-light text-xl text-[#18181B] uppercase leading-snug mb-3 group-hover:text-[#A07A4F] transition-colors">
+                  <h3 className="post-card-7">
                     {p.title}
                   </h3>
-                  <p className="text-xs text-[#71717A] font-light leading-relaxed line-clamp-3">
+                  <p className="post-card-8">
                     {p.excerpt}
                   </p>
                 </div>
               </div>
 
               <div className="p-6 pt-0">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#A07A4F] font-semibold group-hover:underline">
+                <span className="post-card-9">
                   Read Article →
                 </span>
               </div>

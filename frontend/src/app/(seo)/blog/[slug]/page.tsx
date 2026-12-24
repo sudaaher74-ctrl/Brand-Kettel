@@ -27,7 +27,7 @@ export async function generateMetadata({
 
   return pageMetadata({
     path: `/blog/${article.slug}`,
-    title: `${article.title} | Brand Kettle Insights`,
+    title: article.metaTitle ?? article.title,
     description: article.excerpt,
     socialTitle: article.title,
     socialDescription: article.excerpt,

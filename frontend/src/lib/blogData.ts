@@ -1,6 +1,8 @@
 export type BlogArticle = {
   slug: string;
   title: string;
+  /** Shorter title for search results, when the headline is too wide for Google. */
+  metaTitle?: string;
   category: 'Costs & Budgeting' | 'Technical & Engineering' | 'Execution & Timelines' | 'Design & Trends';
   readTime: string;
   excerpt: string;
@@ -163,6 +165,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'turnkey-contract-vs-item-rate-cost-comparison',
     title: 'Turnkey Design-Build vs Item-Rate Contracts: Commercial Cost Comparison',
+    metaTitle: 'Turnkey vs Item-Rate Contracts: Commercial Cost Comparison',
     category: 'Costs & Budgeting',
     readTime: '7 min read',
     excerpt: 'An executive financial comparison between turnkey design-build contracting and traditional item-rate (EPCM) interior procurement in India.',
@@ -219,6 +222,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'how-to-plan-capex-budget-corporate-office-fit-out',
     title: 'How to Plan a Corporate Office Fit-Out CAPEX Budget: Step-by-Step Guide',
+    metaTitle: 'How to Plan a Corporate Office Fit-Out CAPEX Budget',
     category: 'Costs & Budgeting',
     readTime: '8 min read',
     excerpt: 'A structured CFO and Operations guide to structuring capital expenditure budgets for corporate office fit-outs and relocations.',
@@ -275,6 +279,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'jewellery-showroom-fit-out-cost-security-lighting',
     title: 'Jewellery Showroom Fit-Out Costs: High-CRI Lighting & Vault Security Budgets',
+    metaTitle: 'Jewellery Showroom Fit-Out Costs: Lighting & Security',
     category: 'Costs & Budgeting',
     readTime: '10 min read',
     excerpt: 'Why jewellery showrooms require specialized interior budgets: high-CRI lighting calibration, shatter-resistant vitrines, and vault-adjacent construction.',
@@ -335,6 +340,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'lighting-design-jewellery-showrooms-cri-lux-levels',
     title: 'Lighting Engineering for Jewellery Showrooms: CRI, Lux Levels & Beam Angles',
+    metaTitle: 'Jewellery Showroom Lighting: CRI, Lux Levels & Beam Angles',
     category: 'Technical & Engineering',
     readTime: '9 min read',
     excerpt: 'The optical physics behind high-converting jewellery store interiors: balancing 3000K warm gold tones with 5500K diamond scintillation.',
@@ -364,6 +370,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'acoustic-zoning-open-plan-corporate-offices',
     title: 'Acoustic Zoning in Modern Corporate Offices: STC Ratings & Decibel Control',
+    metaTitle: 'Office Acoustic Zoning: STC Ratings & Noise Control',
     category: 'Technical & Engineering',
     readTime: '8 min read',
     excerpt: 'Engineering silence: how acoustic wall baffles, double-glazed STC 48 partitions, and sound-masking solve workplace noise pollution.',
@@ -446,6 +453,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'commercial-flooring-materials-durability-maintenance',
     title: 'Commercial Flooring Comparison: Carpet Tiles vs Vitrified vs Epoxy vs Micro-Topping',
+    metaTitle: 'Commercial Flooring: Carpet Tiles vs Vitrified vs Epoxy',
     category: 'Technical & Engineering',
     readTime: '7 min read',
     excerpt: 'Selecting high-traffic commercial flooring based on durability ratings, acoustic absorption, slip resistance, and maintenance lifecycle costs.',
@@ -473,6 +481,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'bespoke-joinery-vs-modular-furniture-commercial-spaces',
     title: 'Bespoke Architectural Joinery vs Modular Furniture for Commercial Interiors',
+    metaTitle: 'Bespoke Joinery vs Modular Furniture for Commercial Interiors',
     category: 'Technical & Engineering',
     readTime: '8 min read',
     excerpt: 'When to invest in custom factory millwork versus deploying standardized modular furniture systems in enterprise spaces.',
@@ -531,6 +540,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'how-to-deliver-retail-store-fit-out-under-30-days',
     title: 'The 27-Day Handover: How Concurrent Factory Joinery Cuts Retail Fit-Out Timelines by 40%',
+    metaTitle: 'How to Deliver a Retail Store Fit-Out in Under 30 Days',
     category: 'Execution & Timelines',
     readTime: '9 min read',
     excerpt: 'Inside the fast-track playbook that delivered PNG Jewellers’ 3,400 sq ft showroom in Goregaon in just 27 days.',
@@ -561,6 +571,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'mall-fit-out-guidelines-night-shift-work-approvals',
     title: 'Navigating Mall Retail Fit-Outs: Night Shifts, Security Passes & Landlord Handover',
+    metaTitle: 'Mall Retail Fit-Out Guide: Night Shifts, Passes & Handover',
     category: 'Execution & Timelines',
     readTime: '8 min read',
     excerpt: 'A complete contractor playbook for executing compliant retail interiors inside India’s leading shopping malls.',
@@ -589,6 +600,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'parallel-processing-joinery-prefabrication-fit-out-speed',
     title: 'Why On-Site Carpentry Kills Project Schedules: The Factory Prefabrication Advantage',
+    metaTitle: 'Factory Joinery vs On-Site Carpentry for Faster Fit-Outs',
     category: 'Execution & Timelines',
     readTime: '7 min read',
     excerpt: 'Comparing messy on-site manual carpentry with precision CNC factory prefabrication for corporate and commercial fit-outs.',
@@ -643,6 +655,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'phased-office-renovation-without-disrupting-operations',
     title: 'How to Execute a Phased Office Renovation Without Halting Daily Business',
+    metaTitle: 'Phased Office Renovation Without Stopping Daily Business',
     category: 'Execution & Timelines',
     readTime: '8 min read',
     excerpt: 'Step-by-step strategies for renovating occupied corporate offices in phases, preserving productivity and air quality.',
@@ -670,6 +683,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'bare-shell-to-handover-commercial-fit-out-stages',
     title: 'From Bare Shell to Handover: The 6 Stages of Commercial Fit-Out Execution',
+    metaTitle: 'The 6 Stages of a Commercial Fit-Out: Bare Shell to Handover',
     category: 'Execution & Timelines',
     readTime: '9 min read',
     excerpt: 'The complete lifecycle of a commercial design-build project: Discovery, Engineering, Civil Fit-Out, Joinery, Testing, and Handover.',
@@ -700,6 +714,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'selecting-turnkey-commercial-interior-contractor-checklist',
     title: '10 Things to Evaluate Before Hiring a Turnkey Commercial Interior Contractor',
+    metaTitle: '10 Checks Before Hiring a Turnkey Interior Contractor',
     category: 'Execution & Timelines',
     readTime: '8 min read',
     excerpt: 'An essential evaluation framework for corporate real estate directors and business owners hiring interior contractors in India.',
@@ -732,6 +747,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'hybrid-workplace-design-trends-india-2026',
     title: 'Hybrid Workplace Design Trends in India: Rebuilding Connections in Modern Offices',
+    metaTitle: 'Hybrid Workplace Design Trends in India (2026)',
     category: 'Design & Trends',
     readTime: '8 min read',
     excerpt: 'How leading Indian enterprises are redesigning office spaces for collaboration, wellness, and flexible team presence.',
@@ -786,6 +802,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'luxury-retail-store-psychology-circulation-conversion',
     title: 'The Psychology of Luxury Retail Layouts: Circulation, Touchpoints & Conversion',
+    metaTitle: 'Luxury Retail Layouts: Circulation, Touchpoints & Conversion',
     category: 'Design & Trends',
     readTime: '9 min read',
     excerpt: 'Architectural secrets of luxury retail design: decompression zones, sightline orientation, and tactile material finishes that drive sales.',
@@ -814,6 +831,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'hospitality-design-trends-rooftop-lounges-dining',
     title: 'Hospitality Architecture: Designing Standout Rooftop Lounges & Nightlife Venues',
+    metaTitle: 'Rooftop Lounge & Nightlife Venue Design',
     category: 'Design & Trends',
     readTime: '9 min read',
     excerpt: 'Lessons from delivering the 8,500 sq ft Havana Lounge rooftop at Ramada Hotel: weather-resistant joinery, acoustic containment, and ambient lighting.',
@@ -843,6 +861,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'biophilic-design-modern-indian-corporate-offices',
     title: 'Biophilic Design in Indian Commercial Workplaces: Light, Plants & Natural Timber',
+    metaTitle: 'Biophilic Office Design in India: Light, Plants & Timber',
     category: 'Design & Trends',
     readTime: '7 min read',
     excerpt: 'Integrating natural living walls, natural circadian lighting, and warm wood textures to combat urban workplace stress.',
@@ -870,6 +889,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'future-proof-boardroom-technology-integration',
     title: 'Designing Future-Proof Boardrooms: Concealed Cabling, Microphones & 4K Displays',
+    metaTitle: 'Future-Proof Boardrooms: Cabling, Microphones & 4K Displays',
     category: 'Design & Trends',
     readTime: '8 min read',
     excerpt: 'Architectural integration of modern teleconferencing technology: motorized camera drops, beamforming ceiling mics, and bespoke boardroom tables.',

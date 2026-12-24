@@ -56,7 +56,7 @@ export const LOCATIONS_DATA: LocationHub[] = [
     region: 'Central India Headquarters & Direct CNC Manufacturing Base',
     serviceType: 'Commercial Fit-Out & Turnkey Interior Contracting',
     isRegionalHighlight: true,
-    title: 'Commercial Fit-Out Company in Indore | Turnkey Commercial Interior Contractor',
+    title: 'Commercial Fit-Out Company in Indore | Turnkey Interior Contractor',
     h1: 'Commercial Fit-Out Company & Turnkey Interior Contractor in Indore',
     description:
       'Brand Kettle BuildSpaces is a premier commercial fit-out company in Indore, commercial interior contractor in Indore, and turnkey interior contractor in Indore — headquartered in Vijay Nagar with our own CNC joinery factory.',
@@ -515,7 +515,7 @@ export const LOCATIONS_DATA: LocationHub[] = [
     region: 'Madhya Pradesh State Capital Commercial & Institutional Hub',
     serviceType: 'Commercial Interior Contracting & Fit-Outs',
     isRegionalHighlight: true,
-    title: 'Commercial Interior Contractor in Bhopal | Office, Retail & Showroom Fit-Outs',
+    title: 'Commercial Interior Contractor in Bhopal | Office & Retail Fit-Outs',
     h1: 'Commercial Interior Contractor in Bhopal — Offices, Showrooms & Institutions',
     description:
       'Brand Kettle BuildSpaces is a trusted commercial interior contractor in Bhopal delivering corporate offices, retail stores, jewellery showrooms, healthcare clinics, hospitality venues, and institutional interiors across MP Nagar, Arera Colony, Hoshangabad Road, and DB City Mall.',
