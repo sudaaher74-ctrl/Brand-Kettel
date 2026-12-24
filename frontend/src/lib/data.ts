@@ -183,7 +183,7 @@ export const projects: Project[] = [
     alt: 'Institutional Millwork & Interior Fit-Out - GEM Jeevan Tara',
   },
   {
-    slug: 'brandkettle-hq',
+    slug: 'brandkettle',
     name: 'Brand Kettle Studio & HQ',
     location: 'Vijay Nagar, Indore',
     category: 'Design Studio & HQ',
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     alt: 'Commercial Interior Company in Indore - Brand Kettle HQ',
   },
   {
-    slug: 'ieml-pavilion',
+    slug: 'ieml',
     name: 'IEML Exposition Pavilion',
     location: 'Greater Noida, NCR',
     category: 'Commercial Spaces',

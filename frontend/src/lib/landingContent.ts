@@ -630,6 +630,7 @@ export const INDUSTRIES: Industry[] = [
       ],
       related: [
         { href: '/jewellery-showrooms', label: 'Jewellery showrooms' },
+        { href: '/portfolio/indriya', label: 'Indriya jewellery showroom' },
         { href: '/retail-fit-outs', label: 'Retail fit-outs' },
         ...RELATED_CORE,
       ],

@@ -117,6 +117,9 @@ const nextConfig = {
         statusCode: 301,
       },
       // Legacy internal URL fixes & broken links
+      // One page per project: these were second copies under an older address.
+      { source: '/portfolio/brandkettle-hq', destination: '/portfolio/brandkettle', statusCode: 301 },
+      { source: '/portfolio/ieml-pavilion', destination: '/portfolio/ieml', statusCode: 301 },
       {
         source: '/portfolio/gucci-flagship',
         destination: '/portfolio/gucci',

@@ -163,7 +163,7 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: 'brandkettle-hq',
+    slug: 'brandkettle',
     title: 'Brand Kettle Design Studio & HQ',
     category: 'Design Studio & HQ',
     description: 'Our flagship corporate headquarters and material experience studio in Vijay Nagar, Indore.',
@@ -176,7 +176,7 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: 'ieml-pavilion',
+    slug: 'ieml',
     title: 'IEML Exposition Pavilion',
     category: 'Commercial Spaces',
     description: 'High-speed exhibition and commercial pavilion fit-out executed at the India Expo Mart.',

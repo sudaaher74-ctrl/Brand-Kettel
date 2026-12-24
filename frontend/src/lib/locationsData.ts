@@ -134,7 +134,7 @@ export const LOCATIONS_DATA: LocationHub[] = [
     featuredProjects: [
       {
         name: 'Brand Kettle Studio & HQ',
-        slug: 'brandkettle-hq',
+        slug: 'brandkettle',
         category: 'Design Studio & HQ',
         area: '5,000 sq ft',
         stat: 'Vijay Nagar Flagship',
